@@ -1,0 +1,66 @@
+{
+  "product": "研知科研工作台 · YanZhi Studio",
+  "version": "v2.2.0-beta1",
+  "release_date": "2026-12-08",
+  "base_url": "https://yanzhi-studio-dl.oss-cn-beijing.aliyuncs.com/",
+  "highlights": [
+    "秒开动态启动画面 + 零黑框独立窗口：Windows 双击唯一「研知科研工作台.exe」立即弹出渐变启动加载动画（?quick=1 极速探针 + 托盘驻留）；macOS 双击「启动研知工作台.app」同步展示启动动画并自动进入",
+    "9 大学科 0 字节隔离 + 9 个核心通用底座 + 16 个扩展分析包，支持内置/乐高工作流手动插 Skill",
+    "学术 Word/LaTeX 标杆排版 + 彩字/跟踪双轨修订（就地保护 Zotero 7 活体域代码，不再重号）",
+    "「小知」6 态科研与安全向导（默认本机离线 + PrivacyGate 脱敏联网问答）"
+  ],
+  "packages": [
+    {
+      "id": "win-full",
+      "platform": "windows",
+      "arch": "win64",
+      "kind": "full",
+      "title": "Windows 64 位完整绿色版",
+      "subtitle": "首次安装推荐 · 内置 Python 3.14 + PyMuPDF 离线运行环境",
+      "filename": "YanZhi-Studio-v2.2.0-beta1-win64.zip",
+      "size_mb": 254.79,
+      "sha256": "DF7E6D902513A4A48E4FE0486DE86DA629B1D1776E758571839508907C55F2CB",
+      "launch_hint": "解压后双击唯一主程序「研知科研工作台.exe」（秒开动态加载画面 + 0 黑框独立窗口 + 托盘退出；首次蓝框点「更多信息 → 仍要运行」）",
+      "badge": "Windows 推荐"
+    },
+    {
+      "id": "mac-arm64-full",
+      "platform": "macos",
+      "arch": "arm64",
+      "kind": "full",
+      "title": "macOS Apple Silicon (M1–M4) 完整版",
+      "subtitle": "首次安装推荐 · 内置便携 Python 3.12 + PyMuPDF 离线环境",
+      "filename": "YanZhi-Studio-v2.2.0-beta1-macos-arm64.zip",
+      "size_mb": 183.05,
+      "sha256": "EE31F6C95B56CB9FAB8029CE5D140E8CF78DB88A41B4D79291DF768EF7C9D8AC",
+      "launch_hint": "首次运行右键「解除首次安全拦截.command」放行，之后双击「启动研知工作台.app」",
+      "badge": "Mac M 系列推荐"
+    },
+    {
+      "id": "win-patch",
+      "platform": "windows",
+      "arch": "win64",
+      "kind": "patch",
+      "title": "Windows 轻量增量补丁包",
+      "subtitle": "已安装旧版绿包的用户专用 · 秒级覆盖更新、数据 100% 保留",
+      "filename": "YanZhi-Studio-v2.2.0-beta1-patch.zip",
+      "size_mb": 14.4,
+      "sha256": "D441B4636573A77AB230FBEB94752400D0A25CBB53B6A1521C11561DB802DD60",
+      "launch_hint": "解压后双击「应用补丁更新.cmd」自动升级（含最新秒开启动动画 .exe；beta4 需 PDF 原图提取建议下完整包）",
+      "badge": "Windows 增量"
+    },
+    {
+      "id": "mac-patch",
+      "platform": "macos",
+      "arch": "arm64/x86_64",
+      "kind": "patch",
+      "title": "macOS 轻量增量补丁包",
+      "subtitle": "已有 Mac 完整版用户升级专用 · 自动补齐 .app 品牌图标与启动加载动画",
+      "filename": "YanZhi-Studio-v2.2.0-beta1-macos-patch.zip",
+      "size_mb": 14.52,
+      "sha256": "E553698BB3E0F6546753CDCC4D12C06F6E7A27653677E54FF8D2A8849CA8D9E6",
+      "launch_hint": "解压后双击「应用补丁更新.command」即可无损升级",
+      "badge": "Mac 增量"
+    }
+  ]
+}
