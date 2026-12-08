@@ -63,13 +63,13 @@
       "arch": "win64",
       "kind": "patch",
       "title": "Windows 轻量更新包",
-      "subtitle": "老用户快速升级专用 · 仅更新程序本体，原有课题资料与授权 100% 保留",
+      "subtitle": "老用户快速升级专用 · 已含手稿工作空间弹窗修复，原有课题资料与授权 100% 保留",
       "badge": "老用户升级",
       "cta_label": "下载 Windows 更新包",
       "tags": ["约 14.4 MB", "无损保留数据", "仅限已有旧版"],
       "filename": "YanZhi-Studio-v2.2.0-beta1-patch.zip",
       "size_mb": 14.4,
-      "sha256": "D441B4636573A77AB230FBEB94752400D0A25CBB53B6A1521C11561DB802DD60",
+      "sha256": "9CC27AA887198A0F1501DB33FE6E6531CDCFB4C5961660D172A904BDA29E262C",
       "launch_hint": "解压后覆盖原安装目录，或双击包内「应用补丁更新.cmd」完成升级。若您使用的是早期 v2.0 旧版，建议直接下载左侧完整版以获得完整的 PDF 原图解析能力（原有数据同样自动保留）。"
     },
     {
@@ -78,13 +78,13 @@
       "arch": "arm64/x86_64",
       "kind": "patch",
       "title": "macOS 轻量更新包",
-      "subtitle": "已安装旧版 Mac 完整版的用户专用 · 快速更新图标与启动引导，原有数据 100% 保留",
+      "subtitle": "已安装旧版 Mac 完整版的用户专用 · 已含手稿工作空间弹窗修复，原有数据 100% 保留",
       "badge": "老用户升级",
       "cta_label": "下载 macOS 更新包",
       "tags": ["约 14.5 MB", "无损保留数据", "仅限已有旧版"],
       "filename": "YanZhi-Studio-v2.2.0-beta1-macos-patch.zip",
       "size_mb": 14.52,
-      "sha256": "E553698BB3E0F6546753CDCC4D12C06F6E7A27653677E54FF8D2A8849CA8D9E6",
+      "sha256": "D9325C72339F35DEEC640443E3276EC2A0216091EA7DDC3EE7FA08B233B87298",
       "launch_hint": "解压后双击包内「应用补丁更新.command」按指引无损升级。如尚未安装过旧版，请下载左侧完整版。"
     }
   ]
