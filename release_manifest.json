@@ -2,7 +2,7 @@
   "product": "研知科研工作台",
   "product_en": "YanZhi Studio",
   "version": "v2.2.0-beta1",
-  "release_date": "2026-12-08",
+  "release_date": "2026-12-09",
   "base_url": "https://yanzhi-studio-dl.oss-cn-beijing.aliyuncs.com/",
   "highlights": [
     {
@@ -39,7 +39,7 @@
       "tags": ["免装环境", "双击即开", "独立桌面窗口"],
       "filename": "YanZhi-Studio-v2.2.0-beta1-win64.zip",
       "size_mb": 254.84,
-      "sha256": "70199EFDBA563A49C240CE636F658AC8DB4EB31FB0A2AF57865560716C5223C9",
+      "sha256": "6A1000AAB2376E4D3EAF163B7F4DC7833ED6F52D4788A7B5C4D98A2DCCD72470",
       "launch_hint": "请先将压缩包完整解压到本地文件夹（如 D:\\YanZhi-Studio\\），再双击「研知科研工作台.exe」启动。"
     },
     {
@@ -63,13 +63,13 @@
       "arch": "win64",
       "kind": "patch",
       "title": "Windows 轻量更新包",
-      "subtitle": "老用户快速升级专用 · 已含手稿工作空间弹窗修复，原有课题资料与授权 100% 保留",
+      "subtitle": "老用户快速升级专用 · 已含多图分节/三线表/引文定位/个人写作风格 Skill 专家库全链路支持，原有课题资料与授权 100% 保留",
       "badge": "老用户升级",
       "cta_label": "下载 Windows 更新包",
-      "tags": ["约 14.4 MB", "无损保留数据", "仅限已有旧版"],
+      "tags": ["约 14.45 MB", "无损保留数据", "仅限已有旧版"],
       "filename": "YanZhi-Studio-v2.2.0-beta1-patch.zip",
-      "size_mb": 14.4,
-      "sha256": "9CC27AA887198A0F1501DB33FE6E6531CDCFB4C5961660D172A904BDA29E262C",
+      "size_mb": 14.45,
+      "sha256": "0E97155ACF7C9AF23D68E05B07942B696F0454321A2C33DE4049174C963D3163",
       "launch_hint": "解压后覆盖原安装目录，或双击包内「应用补丁更新.cmd」完成升级。若您使用的是早期 v2.0 旧版，建议直接下载左侧完整版以获得完整的 PDF 原图解析能力（原有数据同样自动保留）。"
     },
     {
@@ -78,13 +78,13 @@
       "arch": "arm64/x86_64",
       "kind": "patch",
       "title": "macOS 轻量更新包",
-      "subtitle": "已安装旧版 Mac 完整版的用户专用 · 已含手稿工作空间弹窗修复，原有数据 100% 保留",
+      "subtitle": "已安装旧版 Mac 完整版的用户专用 · 已含多图分节/三线表/引文定位/个人写作风格 Skill 专家库全链路支持，原有数据 100% 保留",
       "badge": "老用户升级",
       "cta_label": "下载 macOS 更新包",
-      "tags": ["约 14.5 MB", "无损保留数据", "仅限已有旧版"],
+      "tags": ["约 14.57 MB", "无损保留数据", "仅限已有旧版"],
       "filename": "YanZhi-Studio-v2.2.0-beta1-macos-patch.zip",
-      "size_mb": 14.52,
-      "sha256": "D9325C72339F35DEEC640443E3276EC2A0216091EA7DDC3EE7FA08B233B87298",
+      "size_mb": 14.57,
+      "sha256": "824ED09069EF7E3B0DC22C8E169D44E6F0DCA0C8A5D53D91F69D3C77FF98CD28",
       "launch_hint": "解压后双击包内「应用补丁更新.command」按指引无损升级。如尚未安装过旧版，请下载左侧完整版。"
     }
   ]
