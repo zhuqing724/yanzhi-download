@@ -3,303 +3,1028 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>研知科研工作台 · 官方内测下载中心</title>
+  <title>研知科研工作台 · 官方下载中心</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <style>
     :root {
       --navy: #0F2D59;
-      --navy-deep: #091E3C;
-      --teal: #0B7F83;
-      --teal-soft: #E6F4F4;
-      --amber: #D97706;
+      --navy-deep: #0B1F40;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #E6F7F5;
+      --amber: #B45309;
       --amber-bg: #FEF3C7;
-      --bg: #F6F8FB;
-      --card: #FFFFFF;
+      --amber-border: #FDE68A;
+      --bg: #F7F9FC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
       --border: #E2E8F0;
+      --border-strong: #CBD5E1;
       --text: #0F172A;
-      --muted: #475569;
+      --text-secondary: #334155;
+      --muted: #64748B;
+      --shadow-sm: 0 1px 2px rgba(15, 45, 89, 0.04), 0 4px 12px rgba(15, 45, 89, 0.04);
+      --shadow-md: 0 8px 28px rgba(15, 45, 89, 0.08);
+      --shadow-primary: 0 12px 32px rgba(13, 148, 136, 0.14), 0 2px 8px rgba(15, 45, 89, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Banners */
     .wx-banner {
       display: none;
       background: var(--amber-bg);
-      color: #92400E;
-      border-bottom: 1px solid #FDE68A;
+      color: #78350F;
+      border-bottom: 1px solid var(--amber-border);
       padding: 12px 16px;
       text-align: center;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 500;
     }
-    .wx-banner.visible { display: block; }
-    .hero {
-      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, #114A6B 100%);
-      color: #FFFFFF;
-      padding: 44px 20px 40px;
+
+    .wx-banner.visible {
+      display: block;
     }
-    .container { max-width: 1040px; margin: 0 auto; }
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
+
+    .mobile-banner {
+      display: none;
+      margin: 16px auto 0;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: #1E3A8A;
+      font-size: 13.5px;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+
+    .mobile-banner.visible {
+      display: flex;
     }
-    .os-pill {
+
+    .btn-copy-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(11, 127, 131, 0.35);
-      border: 1px solid rgba(94, 234, 212, 0.45);
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .btn-copy-link:hover {
+      background: var(--navy-deep);
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 249, 252, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 64px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 2px 8px rgba(15, 45, 89, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-en {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .version-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid rgba(13, 148, 136, 0.22);
       border-radius: 999px;
       padding: 4px 12px;
-      font-size: 12px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(24px, 3.6vw, 34px);
-      line-height: 1.25;
+      font-size: 12.5px;
       font-weight: 700;
     }
-    .hero-sub {
-      margin: 0;
-      color: rgba(255, 255, 255, 0.86);
-      font-size: 15px;
-      max-width: 760px;
+
+    .ver-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
     }
-    .highlights {
-      margin-top: 22px;
+
+    .date-pill {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+
+    /* Hero */
+    .hero-wrap {
+      position: relative;
+      padding: 36px 0 28px;
+      background:
+        radial-gradient(620px 320px at 8% 0%, rgba(13, 148, 136, 0.10), transparent 65%),
+        radial-gradient(680px 360px at 92% 10%, rgba(15, 45, 89, 0.08), transparent 65%);
+    }
+
+    .hero-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 45, 89, 0.04);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 0 0 22px;
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+
+    .trust-chips {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
     }
-    .hi-item {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 10px 12px;
+
+    .trust-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.94);
+      font-weight: 600;
+      color: var(--navy);
     }
-    main { padding: 28px 20px 56px; }
+
+    .trust-chip svg {
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    /* Hero Mascot Card */
+    .mascot-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .mascot-avatar-wrap {
+      width: 112px;
+      height: 112px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 45%, #E6F7F5 0%, #EFF6FF 75%);
+      border: 1px solid rgba(13, 148, 136, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .mascot-avatar {
+      width: 102px;
+      height: 102px;
+      object-fit: contain;
+      animation: float-gentle 4.5s ease-in-out infinite;
+    }
+
+    @keyframes float-gentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mascot-avatar {
+        animation: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    .mascot-bubble-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mascot-bubble-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Main Sections */
+    main {
+      padding: 12px 0 64px;
+    }
+
+    .section {
+      margin-top: 40px;
+    }
+
     .section-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin: 0 0 16px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
+
     .section-head h2 {
       margin: 0;
-      font-size: 20px;
+      font-size: 21px;
+      font-weight: 750;
+      color: var(--navy-deep);
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      margin: 2px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* OS Segmented Control */
+    .os-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #E9EEF5;
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      border: 1px solid #DCE3EE;
+    }
+
+    .os-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .os-btn:hover {
       color: var(--navy);
     }
-    .meta-note { font-size: 13px; color: var(--muted); }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+
+    .os-btn.active {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(15, 45, 89, 0.10);
     }
-    .card {
-      background: var(--card);
+
+    /* Download Asymmetric Grid */
+    .download-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .dl-card {
+      position: relative;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: var(--radius-lg);
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 1px 3px rgba(15, 45, 89, 0.05);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
     }
-    .card.recommended {
-      border: 2px solid var(--teal);
-      box-shadow: 0 8px 24px rgba(11, 127, 131, 0.12);
+
+    .dl-card.primary {
+      border: 1.5px solid rgba(13, 148, 136, 0.42);
+      box-shadow: var(--shadow-primary);
     }
+
+    .dl-card.primary::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--teal) 100%);
+    }
+
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .badge {
-      display: inline-block;
+
+    .pkg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       border-radius: 999px;
-      padding: 2px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      background: #EEF2F7;
-      color: var(--navy);
-    }
-    .card.recommended .badge {
-      background: var(--teal-soft);
-      color: var(--teal);
-    }
-    .size-tag { font-size: 12px; font-weight: 600; color: var(--muted); }
-    .card h3 { margin: 4px 0 4px; font-size: 17px; color: var(--text); }
-    .card .sub { margin: 0; font-size: 13px; color: var(--muted); }
-    .hint-box {
-      background: #F8FAFC;
-      border: 1px dashed #CBD5E1;
-      border-radius: 8px;
-      padding: 8px 10px;
+      padding: 4px 11px;
       font-size: 12px;
-      color: #334155;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--text-secondary);
     }
-    .card-actions { display: flex; flex-direction: column; gap: 8px; }
+
+    .dl-card.primary .pkg-badge {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .size-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+
+    .dl-card h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 750;
+      color: var(--navy-deep);
+      line-height: 1.3;
+    }
+
+    .dl-card.secondary h3 {
+      font-size: 18px;
+    }
+
+    .pkg-sub {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pkg-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      background: #F1F5F9;
+      border-radius: 6px;
+      padding: 3px 9px;
+    }
+
+    .dl-card.primary .pkg-tag {
+      background: #F0FDFA;
+      color: #115E59;
+      border: 1px solid rgba(13, 148, 136, 0.16);
+    }
+
+    .card-footer-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .btn-dl {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: var(--navy);
-      color: #FFFFFF;
+      padding: 13px 18px;
+      border-radius: 12px;
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      border: none;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
-    .card.recommended .btn-dl { background: var(--teal); }
-    .btn-dl:hover { opacity: 0.92; }
-    .sha-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11px;
+
+    .dl-card.primary .btn-dl {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--teal-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(15, 45, 89, 0.18);
+    }
+
+    .dl-card.primary .btn-dl:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(15, 45, 89, 0.24);
+    }
+
+    .dl-card.secondary .btn-dl {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .dl-card.secondary .btn-dl:hover {
+      background: #F8FAFC;
+      border-color: var(--navy);
+    }
+
+    .tip-strip {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .mac-chip-note {
+      display: none;
+      margin-top: 12px;
+      font-size: 12.5px;
       color: var(--muted);
+      padding-left: 4px;
     }
-    .sha-text {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 220px;
+
+    .mac-chip-note.visible {
+      display: block;
     }
-    .btn-copy {
-      background: #F1F5F9;
-      border: 1px solid #CBD5E1;
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 11px;
-      color: var(--text);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .guide-grid {
-      margin-top: 28px;
+
+    /* Highlights 2x2 Grid */
+    .highlights-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
-    .guide-card {
-      background: var(--card);
+
+    .hi-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
     }
-    .guide-card h3 { margin: 0 0 10px; font-size: 16px; color: var(--navy); }
-    .guide-card ol { margin: 0; padding-left: 18px; font-size: 13px; color: #334155; }
-    .guide-card li + li { margin-top: 6px; }
+
+    .hi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hi-card h3 {
+      margin: 0 0 5px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .hi-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* 3-Step Guide */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 28px;
+      border-radius: 8px;
+      background: #EFF6FF;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .step-card h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .step-body {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .step-note {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
     code {
       background: #F1F5F9;
-      padding: 1px 5px;
-      border-radius: 4px;
+      color: var(--navy-deep);
+      padding: 1px 6px;
+      border-radius: 5px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
+      word-break: break-word;
     }
+
+    /* Privacy & Data Assurance Card */
+    .assurance-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 55%, #F0FDFA 100%);
+      border: 1px solid #D5E4F0;
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .assurance-img-wrap {
+      width: 108px;
+      height: 108px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1px solid #DCE8F3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(15, 45, 89, 0.06);
+    }
+
+    .assurance-img-wrap img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+    }
+
+    .assurance-pillars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .pillar h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 750;
+      color: var(--navy-deep);
+    }
+
+    .pillar p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Footer */
     footer {
-      margin-top: 32px;
+      border-top: 1px solid var(--border);
+      padding: 24px 20px 36px;
       text-align: center;
-      font-size: 12px;
       color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer .foot-title {
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy-deep);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .download-grid {
+        grid-template-columns: 1fr;
+      }
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .assurance-card {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .assurance-pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner {
+        height: 54px;
+        padding: 0;
+        flex-wrap: nowrap;
+      }
+      .brand-en,
+      .date-pill {
+        display: none;
+      }
+      .mascot-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px;
+      }
+      .dl-card {
+        padding: 20px 18px;
+      }
+      .os-switch {
+        width: 100%;
+      }
+      .os-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 10px;
+      }
     }
   </style>
 </head>
 <body>
   <div id="wx-banner" class="wx-banner">
-    检测到您正在微信内浏览：请点击右上角 <strong>⋯</strong> 选择「<strong>在默认浏览器中打开</strong>」，即可满速下载完整压缩包。
+    检测到您正在微信内浏览：请点击右上角 <strong>⋯</strong> 选择「<strong>在默认浏览器中打开</strong>」，即可正常保存安装包。
   </div>
 
-  <header class="hero">
-    <div class="container">
-      <div class="hero-top">
-        <span class="brand-pill">研知实验室 · 官方绿色便携下载中心</span>
-        <span id="os-pill" class="os-pill">正在识别您的系统…</span>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-mark">
+        <img src="./assets/favicon.svg" alt="研知科研工作台图标" />
+        <div class="brand-title-wrap">
+          <span id="brand-name" class="brand-name">研知科研工作台</span>
+          <span id="brand-en" class="brand-en">YanZhi Studio</span>
+        </div>
       </div>
-      <h1 id="hero-title">研知科研工作台 · YanZhi Studio</h1>
-      <p id="hero-meta" class="hero-sub">
-        本地优先、隐私防火墙硬隔离、Zotero 活体引文与 9 大学科专业 Skill 引擎 —— 解压即用，个人数据永不随版本更新丢失。
-      </p>
-      <div id="highlights" class="highlights"></div>
+      <div class="version-meta">
+        <span class="ver-pill"><span class="ver-dot"></span><span id="top-version">v2.2.0-beta1</span></span>
+        <span id="top-date" class="date-pill">2026-12-08 更新</span>
+      </div>
     </div>
   </header>
 
+  <div class="container">
+    <div id="mobile-banner" class="mobile-banner">
+      <span>研知科研工作台为电脑桌面软件（支持 Windows / macOS），建议在电脑浏览器打开本页下载。</span>
+      <button type="button" id="btn-copy-url" class="btn-copy-link">复制下载页网址</button>
+    </div>
+  </div>
+
+  <section class="hero-wrap">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>官方永久下载入口 · 国内高速直连</span>
+        </div>
+        <h1>本地优先的 AI 科研工作台</h1>
+        <p class="hero-sub">
+          文献调研、论文写作与返修、学术绘图与组会 PPT 一站式协同。解压即用，课题数据与未公开手稿全部保存在您的电脑本地。
+        </p>
+        <div class="trust-chips">
+          <span class="trust-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            开箱即用 · 免配环境
+          </span>
+          <span class="trust-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            本地存储 · 隐私防护
+          </span>
+          <span class="trust-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            版本升级 · 数据不丢
+          </span>
+        </div>
+      </div>
+
+      <aside class="mascot-card" aria-label="科研助手小知">
+        <div class="mascot-avatar-wrap">
+          <img class="mascot-avatar" src="./assets/xiaozhi_welcome.webp" alt="研知科研助手小知" />
+        </div>
+        <div>
+          <div class="mascot-bubble-title">小知 · 在线接待</div>
+          <p id="mascot-greeting" class="mascot-bubble-text">
+            你好呀，我是小知！已为您匹配好对应系统，选择下方推荐版本下载即可。
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <main class="container">
-    <div class="section-head">
-      <h2>选择适合您设备的安装包</h2>
-      <span id="release-meta" class="meta-note">由阿里云华北北京高速节点提供直连下载 · 完整 SHA-256 校验</span>
-    </div>
-    <div id="cards" class="cards"></div>
-
-    <div class="guide-grid">
-      <div class="guide-card">
-        <h3>Windows 3 步零门槛上手（无黑框）</h3>
-        <ol>
-          <li>下载完整绿色包后，<strong>右键全部解压到本地磁盘</strong>（如 <code>D:\YanZhi-Studio\</code>），切勿直接在压缩预览窗口里运行。</li>
-          <li>双击唯一主程序 <code>研知科研工作台.exe</code>（零命令行黑框；首次如遇 Windows 保护蓝框点「更多信息 → 仍要运行」放行一次），数秒后自动以独立窗口打开工作台，右下角会出现研知托盘图标。</li>
-          <li>在右上角「⚙ 设置」导入 <code>.key</code> 离线授权码并配置常用模型 API Key；所有课题与密钥均安全存在 <code>%LOCALAPPDATA%\YanZhiStudio\</code>。</li>
-        </ol>
+    <!-- Downloads -->
+    <section class="section" aria-labelledby="dl-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="dl-heading">选择适合您的安装包</h2>
+          <p class="section-sub">首次安装请下载左侧「完整版」；已有旧版的老用户可直接下载右侧「轻量更新包」。</p>
+        </div>
+        <div class="os-switch" role="tablist" aria-label="切换操作系统">
+          <button type="button" class="os-btn" data-os="windows" role="tab" aria-selected="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 2.9V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.1L11.5 19.75V12.5Z"/></svg>
+            Windows 64 位
+          </button>
+          <button type="button" class="os-btn" data-os="macos" role="tab" aria-selected="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+            macOS (M1–M4)
+          </button>
+        </div>
       </div>
-      <div class="guide-card">
-        <h3>macOS (M1–M4) 3 步上手指南</h3>
-        <ol>
-          <li>双击下载的 <code>.zip</code> 解压到本地文件夹（建议移至「应用程序」或「文稿」目录）。</li>
-          <li><strong>首次放行（仅首次）</strong>：右键点击 <code>解除首次安全拦截.command</code> → 选择「打开」→ 确认，解除系统未公证拦截并补齐权限。</li>
-          <li>之后直接双击 <code>启动研知工作台.app</code>（无黑框独立窗口启动）；如需彻底关闭后台服务，双击 <code>停止研知服务.command</code>。</li>
-        </ol>
-      </div>
-    </div>
 
-    <footer>
-      所有数据与授权均在您本机 <code>127.0.0.1</code> 隔离运行 · 如有疑问欢迎联系「研知实验室」内测答疑助手
-    </footer>
+      <div id="download-grid" class="download-grid"></div>
+      <div id="mac-chip-note" class="mac-chip-note">
+        提示：当前 Mac 版适配 Apple M1–M4 系列芯片；Intel 芯片 Mac 暂不支持。
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="section" aria-labelledby="hi-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="hi-heading">本版本主要升级</h2>
+          <p id="hi-sub" class="section-sub">围绕科研高频场景打磨，让安装、写作与日常使用更省心。</p>
+        </div>
+      </div>
+      <div id="highlights-grid" class="highlights-grid"></div>
+    </section>
+
+    <!-- 3-Step Quick Start -->
+    <section class="section" aria-labelledby="guide-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="guide-heading">3 步轻松上手</h2>
+          <p id="guide-sub" class="section-sub">已根据上方选择的系统为您展示对应安装指引。</p>
+        </div>
+        <div class="os-switch" role="tablist" aria-label="切换上手指引系统">
+          <button type="button" class="os-btn" data-os="windows" role="tab" aria-selected="true">Windows 指引</button>
+          <button type="button" class="os-btn" data-os="macos" role="tab" aria-selected="false">macOS 指引</button>
+        </div>
+      </div>
+      <div id="steps-grid" class="steps-grid"></div>
+    </section>
+
+    <!-- Privacy & Data Assurance -->
+    <section class="section" aria-label="数据安全与升级保障">
+      <div class="assurance-card">
+        <div class="assurance-img-wrap">
+          <img src="./assets/xiaozhi_shield.webp" alt="研知隐私安全盾牌" />
+        </div>
+        <div class="assurance-pillars">
+          <div class="pillar">
+            <h3>数据完全归您所有</h3>
+            <p>所有课题文件、实验数据、授权码与模型密钥都只保存在您自己的电脑本地，不上传至任何外部服务器；标记「仅限离线」的未公开手稿由本地隐私防火墙严格锁定。</p>
+          </div>
+          <div class="pillar">
+            <h3>升级换新零数据丢失</h3>
+            <p>个人数据与程序文件夹完全分离。以后无论是替换新版完整包，还是覆盖安装轻量更新包，您原有的课题、资料、授权码与配置都会自动完整保留。</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-title">研知实验室 · YanZhi Studio 官方下载中心</div>
+      <div>下载或使用中如有任何问题，欢迎随时在内测群联系「研知实验室」答疑助手。</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     const FALLBACK_MANIFEST = {
-      "product": "研知科研工作台 · YanZhi Studio",
+      "product": "研知科研工作台",
+      "product_en": "YanZhi Studio",
       "version": "v2.2.0-beta1",
       "release_date": "2026-12-08",
       "base_url": "https://yanzhi-studio-dl.oss-cn-beijing.aliyuncs.com/",
       "highlights": [
-        "秒开动态启动画面 + 零黑框独立窗口：Windows 双击唯一「研知科研工作台.exe」立即弹出渐变启动加载动画（?quick=1 极速探针 + 托盘驻留）；macOS 双击「启动研知工作台.app」同步展示启动动画并自动进入",
-        "9 大学科 0 字节隔离 + 9 个核心通用底座 + 16 个扩展分析包，支持内置/乐高工作流手动插 Skill",
-        "学术 Word/LaTeX 标杆排版 + 彩字/跟踪双轨修订（就地保护 Zotero 7 活体域代码，不再重号）",
-        "「小知」6 态科研与安全向导（默认本机离线 + PrivacyGate 脱敏联网问答）"
+        {
+          "icon": "window",
+          "title": "双击直达独立窗口，告别黑框弹窗",
+          "desc": "界面以清爽独立的桌面窗口运行，不再弹出命令行黑框；Windows 版双击「研知科研工作台.exe」立即显示启动画面并在右下角托盘常驻，随时一键安全退出。"
+        },
+        {
+          "icon": "layers",
+          "title": "覆盖 9 大学科，支持工作流自由扩展",
+          "desc": "不同学科的术语规范与上下文相互隔离、互不干扰；内置 9 项通用科研能力与 16 个学科分析扩展包，可在工作流中按需添加专业技能。"
+        },
+        {
+          "icon": "doc",
+          "title": "期刊级 Word / LaTeX 排版与 Zotero 保护",
+          "desc": "对齐国际期刊手稿排版规范，支持 Word 彩字标色与修订痕迹双轨导出及 LaTeX 互转；修改手稿时原位保护 Zotero 7 动态引文，不再出现编号错乱或重号。"
+        },
+        {
+          "icon": "shield",
+          "title": "内置科研助手「小知」与隐私防护",
+          "desc": "右下角随时唤出「小知」解答上手与排障问题；默认完全离线运行，开启联网问答时也由隐私防火墙自动脱敏保护，未公开手稿绝不外泄。"
+        }
       ],
       "packages": [
         {
@@ -307,148 +1032,324 @@
           "platform": "windows",
           "arch": "win64",
           "kind": "full",
-          "title": "Windows 64 位完整绿色版",
-          "subtitle": "首次安装推荐 · 内置 Python 3.14 + PyMuPDF 离线运行环境",
+          "title": "Windows 64 位完整版",
+          "subtitle": "首次安装推荐 · 开箱即用，自带全部运行环境与 PDF 论文原图解析能力",
+          "badge": "首次安装推荐",
+          "cta_label": "下载 Windows 完整版",
+          "tags": ["免装环境", "双击即开", "独立桌面窗口"],
           "filename": "YanZhi-Studio-v2.2.0-beta1-win64.zip",
           "size_mb": 254.79,
           "sha256": "DF7E6D902513A4A48E4FE0486DE86DA629B1D1776E758571839508907C55F2CB",
-          "launch_hint": "解压后双击唯一主程序「研知科研工作台.exe」（秒开动态加载画面 + 0 黑框独立窗口 + 托盘退出；首次蓝框点「更多信息 → 仍要运行」）",
-          "badge": "Windows 推荐"
+          "launch_hint": "请先将压缩包完整解压到本地文件夹（如 D:\\YanZhi-Studio\\），再双击「研知科研工作台.exe」启动。"
         },
         {
           "id": "mac-arm64-full",
           "platform": "macos",
           "arch": "arm64",
           "kind": "full",
-          "title": "macOS Apple Silicon (M1–M4) 完整版",
-          "subtitle": "首次安装推荐 · 内置便携 Python 3.12 + PyMuPDF 离线环境",
+          "title": "macOS 完整版（M1–M4 芯片）",
+          "subtitle": "首次安装推荐 · 专为 Apple M 系列芯片打包，开箱即用，无需额外配置环境",
+          "badge": "首次安装推荐",
+          "cta_label": "下载 macOS 完整版",
+          "tags": ["适配 M1–M4", "免装环境", "无黑框窗口"],
           "filename": "YanZhi-Studio-v2.2.0-beta1-macos-arm64.zip",
           "size_mb": 183.05,
           "sha256": "EE31F6C95B56CB9FAB8029CE5D140E8CF78DB88A41B4D79291DF768EF7C9D8AC",
-          "launch_hint": "首次运行右键「解除首次安全拦截.command」放行，之后双击「启动研知工作台.app」",
-          "badge": "Mac M 系列推荐"
+          "launch_hint": "解压后首次使用请右键打开「解除首次安全拦截.command」放行一次，之后双击「启动研知工作台.app」即可。"
         },
         {
           "id": "win-patch",
           "platform": "windows",
           "arch": "win64",
           "kind": "patch",
-          "title": "Windows 轻量增量补丁包",
-          "subtitle": "已安装旧版绿包的用户专用 · 秒级覆盖更新、数据 100% 保留",
+          "title": "Windows 轻量更新包",
+          "subtitle": "老用户快速升级专用 · 仅更新程序本体，原有课题资料与授权 100% 保留",
+          "badge": "老用户升级",
+          "cta_label": "下载 Windows 更新包",
+          "tags": ["约 14.4 MB", "无损保留数据", "仅限已有旧版"],
           "filename": "YanZhi-Studio-v2.2.0-beta1-patch.zip",
           "size_mb": 14.4,
           "sha256": "D441B4636573A77AB230FBEB94752400D0A25CBB53B6A1521C11561DB802DD60",
-          "launch_hint": "解压后双击「应用补丁更新.cmd」自动升级（含最新秒开启动动画 .exe；beta4 需 PDF 原图提取建议下完整包）",
-          "badge": "Windows 增量"
+          "launch_hint": "解压后覆盖原安装目录，或双击包内「应用补丁更新.cmd」完成升级。若您使用的是早期 v2.0 旧版，建议直接下载左侧完整版以获得完整的 PDF 原图解析能力（原有数据同样自动保留）。"
         },
         {
           "id": "mac-patch",
           "platform": "macos",
           "arch": "arm64/x86_64",
           "kind": "patch",
-          "title": "macOS 轻量增量补丁包",
-          "subtitle": "已有 Mac 完整版用户升级专用 · 自动补齐 .app 品牌图标与启动加载动画",
+          "title": "macOS 轻量更新包",
+          "subtitle": "已安装旧版 Mac 完整版的用户专用 · 快速更新图标与启动引导，原有数据 100% 保留",
+          "badge": "老用户升级",
+          "cta_label": "下载 macOS 更新包",
+          "tags": ["约 14.5 MB", "无损保留数据", "仅限已有旧版"],
           "filename": "YanZhi-Studio-v2.2.0-beta1-macos-patch.zip",
           "size_mb": 14.52,
           "sha256": "E553698BB3E0F6546753CDCC4D12C06F6E7A27653677E54FF8D2A8849CA8D9E6",
-          "launch_hint": "解压后双击「应用补丁更新.command」即可无损升级",
-          "badge": "Mac 增量"
+          "launch_hint": "解压后双击包内「应用补丁更新.command」按指引无损升级。如尚未安装过旧版，请下载左侧完整版。"
         }
       ]
     };
 
-    function detectPlatform() {
+    const GUIDES = {
+      windows: [
+        {
+          num: "01",
+          title: "完整解压到本地",
+          body: "将下载的压缩包右键<strong>全部解压</strong>到本地硬盘（例如 <code>D:\\YanZhi-Studio\\</code>）。",
+          note: "提示：切勿直接在压缩软件预览窗口中双击运行。"
+        },
+        {
+          num: "02",
+          title: "双击主程序启动",
+          body: "双击文件夹中的 <code>研知科研工作台.exe</code>，数秒后自动以独立桌面窗口打开工作台。",
+          note: "提示：首次如遇 Windows 蓝色安全提示框，点击「更多信息 → 仍要运行」放行一次即可。"
+        },
+        {
+          num: "03",
+          title: "导入授权并配置模型",
+          body: "在右上角「设置」中导入 <code>.key</code> 授权文件（或直接粘贴授权文字），再添加常用 AI 模型接口即可开始使用。",
+          note: "提示：桌面右下角系统托盘可随时重新打开窗口或安全退出服务。"
+        }
+      ],
+      macos: [
+        {
+          num: "01",
+          title: "解压并移至常用目录",
+          body: "双击下载的 <code>.zip</code> 解压，建议将文件夹移至「应用程序」或「文稿」目录，便于长期使用。",
+          note: "提示：请勿直接从只读磁盘映像中运行。"
+        },
+        {
+          num: "02",
+          title: "首次放行安全提示（仅首次）",
+          body: "右键点击文件夹内的 <code>解除首次安全拦截.command</code> → 选择「打开」→ 确认，约 10 秒即可完成放行。",
+          note: "提示：因内测版暂未做苹果商业公证，仅首次需要此步骤。"
+        },
+        {
+          num: "03",
+          title: "双击图标打开工作台",
+          body: "之后直接双击 <code>启动研知工作台.app</code>，几秒后自动以独立窗口打开，不留终端黑框。",
+          note: "提示：如需彻底关闭后台服务，双击 <code>停止研知服务.command</code>；完整图文教程见包内「快速上手指南（图文版）.html」。"
+        }
+      ]
+    };
+
+    const HIGHLIGHT_ICONS = {
+      window: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><circle cx="7" cy="6.5" r="0.8" fill="currentColor"/><circle cx="10" cy="6.5" r="0.8" fill="currentColor"/></svg>',
+      layers: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+      doc: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+      shield: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>'
+    };
+
+    const DOWNLOAD_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+
+    let currentManifest = FALLBACK_MANIFEST;
+    let activeOs = "windows";
+    let toastTimer = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("visible");
+      }, 3200);
+    }
+
+    function detectEnvironment() {
       const ua = navigator.userAgent || "";
-      const isWeChat = /MicroMessenger/i.test(ua);
-      if (isWeChat) {
+      if (/MicroMessenger/i.test(ua)) {
         document.getElementById("wx-banner").classList.add("visible");
       }
-      if (/Macintosh|Mac OS X/i.test(ua)) return "macos";
-      if (/Windows/i.test(ua)) return "windows";
-      return "unknown";
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+      if (isMobile) {
+        document.getElementById("mobile-banner").classList.add("visible");
+      }
+      if (/Macintosh|Mac OS X/i.test(ua) && !isMobile) {
+        return { os: "macos", isMobile: false };
+      }
+      if (/Windows/i.test(ua)) {
+        return { os: "windows", isMobile };
+      }
+      return { os: "windows", isMobile };
     }
 
-    function renderPortal(manifest) {
-      const plat = detectPlatform();
-      const osPill = document.getElementById("os-pill");
-      osPill.textContent =
-        plat === "macos"
-          ? "已识别设备：macOS（优先推荐下方 Mac 包）"
-          : plat === "windows"
-            ? "已识别设备：Windows（优先推荐下方 Win 包）"
-            : "跨平台绿色分发（Windows / macOS）";
+    function formatSizeMb(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return "";
+      return n >= 100 ? `${n.toFixed(1)} MB` : `${n.toFixed(1)} MB`;
+    }
 
-      document.getElementById("hero-title").textContent = `${manifest.product} ${manifest.version}`;
-      document.getElementById("release-meta").textContent = `当前发布版本：${manifest.version} · 更新日期：${manifest.release_date} · 由阿里云华北北京高速节点提供直连下载 · 完整 SHA-256 校验`;
-
-      const hiEl = document.getElementById("highlights");
-      hiEl.innerHTML = "";
-      (manifest.highlights || []).forEach((txt) => {
-        const div = document.createElement("div");
-        div.className = "hi-item";
-        div.textContent = txt;
-        hiEl.appendChild(div);
-      });
-
-      const packages = [...(manifest.packages || [])];
-      packages.sort((a, b) => {
-        const aScore = (a.platform === plat ? 2 : 0) + (a.kind === "full" ? 1 : 0);
-        const bScore = (b.platform === plat ? 2 : 0) + (b.kind === "full" ? 1 : 0);
-        return bScore - aScore;
-      });
-
-      const base = manifest.base_url || "./";
-      const cardsEl = document.getElementById("cards");
-      cardsEl.innerHTML = "";
-
-      packages.forEach((pkg) => {
-        const isRec = pkg.platform === plat && pkg.kind === "full";
-        const card = document.createElement("article");
-        card.className = `card${isRec ? " recommended" : ""}`;
-        const href = `${base.replace(/\/?$/, "/")}${encodeURIComponent(pkg.filename)}`;
-        const sha = pkg.sha256 || "—";
-        card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <span class="badge">${isRec ? "本机最推荐 · " : ""}${pkg.badge || pkg.platform}</span>
-              <span class="size-tag">${Number(pkg.size_mb).toFixed(2)} MB</span>
+    function renderHighlights(manifest) {
+      const grid = document.getElementById("highlights-grid");
+      const list = Array.isArray(manifest.highlights) ? manifest.highlights : [];
+      grid.innerHTML = list.map((item, idx) => {
+        if (typeof item === "string") {
+          return `
+            <article class="hi-card">
+              <div class="hi-icon">${HIGHLIGHT_ICONS.window}</div>
+              <div>
+                <h3>升级亮点 ${idx + 1}</h3>
+                <p>${escapeHtml(item)}</p>
+              </div>
+            </article>
+          `;
+        }
+        const iconSvg = HIGHLIGHT_ICONS[item.icon] || HIGHLIGHT_ICONS.window;
+        return `
+          <article class="hi-card">
+            <div class="hi-icon">${iconSvg}</div>
+            <div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.desc)}</p>
             </div>
-            <h3>${pkg.title}</h3>
-            <p class="sub">${pkg.subtitle}</p>
-          </div>
-          <div class="hint-box">${pkg.launch_hint}</div>
-          <div class="card-actions">
-            <a class="btn-dl" href="${href}" download="${pkg.filename}" rel="noopener">
-              立即下载（${pkg.filename}）
-            </a>
-            <div class="sha-row">
-              <span class="sha-text" title="${sha}">SHA-256: ${sha}</span>
-              <button type="button" class="btn-copy" data-sha="${sha}">复制校验码</button>
-            </div>
-          </div>
+          </article>
         `;
-        cardsEl.appendChild(card);
-      });
+      }).join("");
+    }
 
-      cardsEl.querySelectorAll(".btn-copy").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const val = btn.getAttribute("data-sha") || "";
-          try {
-            await navigator.clipboard.writeText(val);
-            const old = btn.textContent;
-            btn.textContent = "已复制";
-            setTimeout(() => { btn.textContent = old; }, 1500);
-          } catch {
-            btn.textContent = "请手动长按复制";
-          }
+    function renderPackages() {
+      const manifest = currentManifest;
+      const base = (manifest.base_url || "./").replace(/\/?$/, "/");
+      const allPkgs = Array.isArray(manifest.packages) ? manifest.packages : [];
+      const osPkgs = allPkgs.filter((p) => p.platform === activeOs);
+
+      osPkgs.sort((a, b) => (a.kind === "full" ? -1 : 1) - (b.kind === "full" ? -1 : 1));
+
+      const grid = document.getElementById("download-grid");
+      grid.innerHTML = osPkgs.map((pkg) => {
+        const isPrimary = pkg.kind === "full";
+        const href = `${base}${encodeURIComponent(pkg.filename)}`;
+        const sizeLabel = `${formatSizeMb(pkg.size_mb)} · ZIP`;
+        const tags = Array.isArray(pkg.tags) ? pkg.tags : [];
+        const ctaText = pkg.cta_label || (isPrimary ? "下载完整版" : "下载轻量更新包");
+
+        return `
+          <article class="dl-card ${isPrimary ? "primary" : "secondary"}">
+            <div>
+              <div class="card-top">
+                <span class="pkg-badge">${escapeHtml(pkg.badge || (isPrimary ? "首次安装推荐" : "老用户升级"))}</span>
+                <span class="size-pill">${escapeHtml(sizeLabel)}</span>
+              </div>
+              <h3>${escapeHtml(pkg.title)}</h3>
+              <p class="pkg-sub">${escapeHtml(pkg.subtitle)}</p>
+              <div class="tag-row">
+                ${tags.map((t) => `<span class="pkg-tag">${escapeHtml(t)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="card-footer-block">
+              <a class="btn-dl" href="${escapeHtml(href)}" download="${escapeHtml(pkg.filename)}" rel="noopener">
+                ${DOWNLOAD_SVG}
+                <span>${escapeHtml(ctaText)}</span>
+              </a>
+              <div class="tip-strip">${escapeHtml(pkg.launch_hint)}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".btn-dl").forEach((link) => {
+        link.addEventListener("click", () => {
+          showToast("正在开始下载… 下载完成后请先完整解压再运行");
         });
       });
+
+      const macNote = document.getElementById("mac-chip-note");
+      macNote.classList.toggle("visible", activeOs === "macos");
     }
+
+    function renderGuide() {
+      const steps = GUIDES[activeOs] || GUIDES.windows;
+      const grid = document.getElementById("steps-grid");
+      grid.innerHTML = steps.map((s) => `
+        <article class="step-card">
+          <span class="step-num">${escapeHtml(s.num)}</span>
+          <h3>${escapeHtml(s.title)}</h3>
+          <p class="step-body">${s.body}</p>
+          <div class="step-note">${s.note}</div>
+        </article>
+      `).join("");
+
+      const sub = document.getElementById("guide-sub");
+      sub.textContent = activeOs === "macos"
+        ? "当前展示：macOS (Apple M1–M4) 3 步安装与首次放行指引。"
+        : "当前展示：Windows 64 位 3 步安装与启动指引。";
+    }
+
+    function updateOsSwitches() {
+      document.querySelectorAll(".os-btn[data-os]").forEach((btn) => {
+        const isActive = btn.getAttribute("data-os") === activeOs;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+    }
+
+    function setOs(os) {
+      activeOs = os === "macos" ? "macos" : "windows";
+      updateOsSwitches();
+      renderPackages();
+      renderGuide();
+    }
+
+    function renderPortal(manifest, env) {
+      currentManifest = manifest;
+      document.getElementById("brand-name").textContent = manifest.product || "研知科研工作台";
+      document.getElementById("brand-en").textContent = manifest.product_en || "YanZhi Studio";
+      document.getElementById("top-version").textContent = manifest.version || "v2.2.0-beta1";
+      document.getElementById("top-date").textContent = `${manifest.release_date || ""} 更新`;
+
+      const greetingEl = document.getElementById("mascot-greeting");
+      if (env && env.isMobile) {
+        greetingEl.textContent = "你好呀，我是小知！当前为手机浏览器，建议复制上方网址在电脑端打开下载。";
+      } else if (activeOs === "macos") {
+        greetingEl.textContent = "你好呀，我是小知！已为你识别为 Mac 电脑，直接下载下方推荐版本即可。";
+      } else {
+        greetingEl.textContent = "你好呀，我是小知！已为你识别为 Windows 电脑，直接下载下方推荐版本即可。";
+      }
+
+      renderHighlights(manifest);
+      updateOsSwitches();
+      renderPackages();
+      renderGuide();
+    }
+
+    const envInfo = detectEnvironment();
+    activeOs = envInfo.os;
+
+    document.querySelectorAll(".os-btn[data-os]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setOs(btn.getAttribute("data-os"));
+      });
+    });
+
+    const copyUrlBtn = document.getElementById("btn-copy-url");
+    if (copyUrlBtn) {
+      copyUrlBtn.addEventListener("click", async () => {
+        const targetUrl = "https://zhuqing724.github.io/yanzhi-download/";
+        try {
+          await navigator.clipboard.writeText(targetUrl);
+          showToast("下载页网址已复制，请粘贴到电脑浏览器打开");
+        } catch {
+          showToast("请长按浏览器地址栏复制链接");
+        }
+      });
+    }
+
+    renderPortal(FALLBACK_MANIFEST, envInfo);
 
     fetch("./release_manifest.json", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("http"))))
-      .then((data) => renderPortal(data))
-      .catch(() => renderPortal(FALLBACK_MANIFEST));
+      .then((data) => renderPortal(data, envInfo))
+      .catch(() => {});
   </script>
 </body>
 </html>
