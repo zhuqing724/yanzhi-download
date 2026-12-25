@@ -3,7 +3,7 @@
   "product_en": "YanZhi Studio",
   "version": "v3.3.0",
   "release_date": "2026-12-25",
-  "base_url": "https://yanzhi-studio-dl.oss-cn-beijing.aliyuncs.com/",
+  "base_url": "https://dl.yanzhistudio.cn/",
   "highlights": [
     {
       "icon": "layers",
