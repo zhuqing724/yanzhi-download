@@ -1,6 +1,7 @@
 # 研知科研工作台 · YanZhi Studio 官方下载中心
 
-- **永久下载主页**：https://zhuqing724.github.io/yanzhi-download/
+- **官方下载主页**：https://yanzhistudio.cn/
+- **备用镜像**：https://zhuqing724.github.io/yanzhi-download/
 - **当前版本**：`v3.3.0`（2026-12-25 更新）
   - **Windows 64 位**：提供 `v3.3.0` 完整版（推荐，内置最新数据分析组件）与 `v3.3.0` 轻量更新包。
   - **macOS (Apple M1–M4)**：提供 `v2.2.0-beta1` 完整版（首次安装）与 `v3.3.0` 轻量更新包（叠加升级至最新功能）。

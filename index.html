@@ -992,6 +992,9 @@
     <div class="container">
       <div class="foot-title">研知实验室 · YanZhi Studio 官方下载中心</div>
       <div>下载或使用中如有任何问题，欢迎随时在内测群联系「研知实验室」答疑助手。</div>
+      <div style="margin-top:8px;font-size:12px;">
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">皖ICP备2026048059号</a>
+      </div>
     </div>
   </footer>
 
@@ -1350,7 +1353,7 @@
     const copyUrlBtn = document.getElementById("btn-copy-url");
     if (copyUrlBtn) {
       copyUrlBtn.addEventListener("click", async () => {
-        const targetUrl = "https://zhuqing724.github.io/yanzhi-download/";
+        const targetUrl = "https://yanzhistudio.cn/";
         try {
           await navigator.clipboard.writeText(targetUrl);
           showToast("下载页网址已复制，请粘贴到电脑浏览器打开");
