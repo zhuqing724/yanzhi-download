@@ -1,0 +1,1818 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>研知科研工作台 · 使用手册与排障指南</title>
+  <meta name="description" content="研知科研工作台官方在线教程与常见问题手册：安装与无损升级、内测授权激活、AI 密钥配置、Zotero 7 四步连通、本地隐私锁与高频排障" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <style>
+    :root {
+      --ink: #0E1116;
+      --ink-soft: #1F242D;
+      --text: #303642;
+      --muted: #5B6372;
+      --subtle: #828A98;
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-soft: #F6F8FB;
+      --border: rgba(14, 17, 22, 0.09);
+      --border-strong: rgba(14, 17, 22, 0.16);
+      --navy: #162B4D;
+      --navy-soft: rgba(22, 43, 77, 0.075);
+      --slate: #2B4C7E;
+      --slate-soft: rgba(43, 76, 126, 0.08);
+      --amber: #92400E;
+      --amber-bg: #FEF3C7;
+      --amber-border: #FDE68A;
+      --mark-bg: #FEF08A;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-xs: 0 1px 2px rgba(14, 17, 22, 0.04);
+      --shadow-card: 0 10px 28px rgba(22, 43, 77, 0.05), 0 1px 3px rgba(14, 17, 22, 0.04);
+      --font-sans: "Segoe UI Variable Display", "SF Pro Display", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(960px 460px at 8% 0%, rgba(37, 99, 235, 0.05) 0%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(920px 440px at 95% 2%, rgba(22, 43, 77, 0.045) 0%, rgba(255, 255, 255, 0) 72%);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    section[id],
+    article[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Sticky Frosted Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(22, 43, 77, 0.14);
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--navy-soft);
+      border-radius: 9999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+
+    /* Live Search Bar */
+    .search-wrap {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      color: var(--subtle);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 64px 0 38px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      background: #FFFFFF;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(22, 43, 77, 0.10);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 11px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--subtle);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(14, 17, 22, 0.10);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .search-clear.visible { display: inline-flex; }
+    .search-wrap.has-query .search-kbd { display: none; }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-home:hover {
+      background: #232833;
+      transform: translateY(-1px);
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Left Sticky Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 86px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .toc-group-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--subtle);
+      padding: 0 12px;
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .toc-link:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .toc-link.active {
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .toc-num {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      color: var(--subtle);
+      width: 18px;
+      flex-shrink: 0;
+    }
+
+    .toc-link.active .toc-num { color: var(--navy); }
+
+    .sidebar-helper {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-helper-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar-helper img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .sidebar-helper strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .sidebar-helper span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .sidebar-helper p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Search Result Status Banner */
+    .search-status {
+      display: none;
+      margin-bottom: 20px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--navy-soft);
+      border: 1px solid rgba(22, 43, 77, 0.14);
+      color: var(--navy);
+      font-size: 13.5px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .search-status.visible { display: flex; }
+
+    .search-empty {
+      display: none;
+      padding: 46px 24px;
+      text-align: center;
+      border-radius: var(--radius-lg);
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      color: var(--muted);
+    }
+
+    .search-empty.visible { display: block; }
+
+    .search-empty h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .btn-reset-search {
+      margin-top: 14px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Content Hero */
+    .doc-hero {
+      padding: 6px 0 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 34px;
+    }
+
+    .doc-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .doc-hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+    }
+
+    .doc-hero p {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .quick-pill:hover {
+      border-color: var(--navy);
+      background: var(--surface-soft);
+    }
+
+    /* Doc Sections */
+    .doc-section {
+      padding-bottom: 42px;
+      margin-bottom: 42px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 16px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .sec-lead {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .copy-anchor {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      border-radius: 9999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .copy-anchor:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: var(--surface-soft);
+    }
+
+    /* Figures & Lightbox */
+    .doc-figure {
+      margin: 18px 0 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .doc-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: transform 0.18s ease;
+    }
+
+    .doc-figure img:hover {
+      transform: scale(1.006);
+    }
+
+    .doc-figure figcaption {
+      padding: 9px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* OS Tabs */
+    .os-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: #EEF2F7;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .os-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .os-tab.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(14, 17, 22, 0.16);
+    }
+
+    .os-panel { display: none; }
+    .os-panel.active { display: block; }
+
+    /* Step Cards */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .steps-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--navy-soft);
+      padding: 2px 9px;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      font-size: 13.5px;
+      color: var(--text);
+      margin: 16px 0;
+    }
+
+    .callout.warn {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      border-left-color: #B45309;
+      color: #78350F;
+    }
+
+    .callout strong { color: inherit; }
+
+    /* Clean Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin: 16px 0 20px;
+      background: #FFFFFF;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 650;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #F1F5F9;
+      color: var(--navy);
+      padding: 1px 6px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+
+    /* Bullet Lists */
+    .clean-list {
+      margin: 10px 0 16px;
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .clean-list li {
+      margin-bottom: 8px;
+      line-height: 1.65;
+    }
+
+    /* Two-column Image + Notes */
+    .mini-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .mini-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: #FFFFFF;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* FAQ Filter Pills & Cards */
+    .faq-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .faq-filter {
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
+      border-radius: 9999px;
+      padding: 5px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .faq-filter.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .faq-card.target-flash {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 4px rgba(22, 43, 77, 0.14);
+      animation: cardPulse 1.8s ease;
+    }
+
+    @keyframes cardPulse {
+      0% { background: #EEF4FF; }
+      100% { background: #FFFFFF; }
+    }
+
+    .faq-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .faq-q-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .faq-cat {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate);
+      background: var(--slate-soft);
+      padding: 1px 8px;
+      border-radius: 9999px;
+    }
+
+    .faq-q {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .faq-a {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.68;
+    }
+
+    .faq-a p { margin: 0 0 8px; }
+    .faq-a p:last-child { margin-bottom: 0; }
+
+    .faq-a ol {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .faq-a li { margin-bottom: 4px; }
+
+    mark.hl {
+      background: var(--mark-bg);
+      color: var(--ink);
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    .hidden-by-filter { display: none !important; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(14, 17, 22, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      background: #FFFFFF;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(14, 17, 22, 0.6);
+      color: #FFFFFF;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+      box-shadow: 0 10px 24px rgba(14, 17, 22, 0.25);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+      padding: 28px 24px 36px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 18px 16px 48px;
+      }
+      .sidebar {
+        position: static;
+        gap: 10px;
+      }
+      .toc-group-label,
+      .sidebar-helper { display: none; }
+      .toc-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        gap: 6px;
+      }
+      .toc-link {
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 9999px;
+        padding: 6px 13px;
+        font-size: 12.5px;
+      }
+      .toc-num { display: none; }
+      .steps-grid,
+      .steps-grid.cols-3,
+      .mini-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px 14px;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .brand-badge { display: none; }
+      .search-wrap {
+        order: 3;
+        max-width: none;
+        width: 100%;
+      }
+      .search-kbd { display: none; }
+      .btn-home { padding: 6px 12px; font-size: 12.5px; }
+      .faq-top { flex-direction: column; gap: 8px; }
+      .doc-figure figcaption { flex-direction: column; align-items: flex-start; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="研知帮助中心首页">
+        <img src="./assets/favicon.svg" alt="研知科研工作台图标" />
+        <span class="brand-title">研知帮助中心</span>
+        <span class="brand-badge">v3.3.0 文档</span>
+      </a>
+
+      <div class="search-wrap" id="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input id="search-input" class="search-input" type="search" placeholder="搜索教程或报错，如：Zotero、Mac、密钥、升级…" autocomplete="off" aria-label="搜索在线教程与常见问题" />
+        <span class="search-kbd" aria-hidden="true">/</span>
+        <button id="search-clear" class="search-clear" type="button" aria-label="清空搜索">×</button>
+      </div>
+
+      <a class="btn-home" href="https://yanzhistudio.cn/" target="_blank" rel="noopener noreferrer">
+        返回官网下载 →
+      </a>
+    </div>
+  </header>
+
+  <div id="top" class="layout">
+    <!-- Left Sticky TOC -->
+    <aside class="sidebar" aria-label="文档目录">
+      <div>
+        <div class="toc-group-label">目录导航</div>
+        <nav class="toc-list" id="toc-list">
+          <a class="toc-link active" href="#quickstart"><span class="toc-num">01</span>快速上手与升级</a>
+          <a class="toc-link" href="#license"><span class="toc-num">02</span>内测授权激活</a>
+          <a class="toc-link" href="#api"><span class="toc-num">03</span>AI 密钥配置</a>
+          <a class="toc-link" href="#zotero"><span class="toc-num">04</span>Zotero 7 连通</a>
+          <a class="toc-link" href="#workbench"><span class="toc-num">05</span>隐私锁与工作台</a>
+          <a class="toc-link" href="#faq"><span class="toc-num">06</span>排障与 FAQ</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-helper">
+        <div class="sidebar-helper-top">
+          <img src="./assets/xiaozhi_welcome.webp" alt="研知助手小知" />
+          <div>
+            <strong>小知 · 速查贴士</strong>
+            <span>每条问答均支持直达链接</span>
+          </div>
+        </div>
+        <p>在群里或课题组答疑时，点每条 FAQ 右上角的「复制链接」即可直接发出对应答案位置</p>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Content -->
+    <main id="doc-main">
+      <div id="search-status" class="search-status">
+        <span id="search-status-text"></span>
+        <button type="button" class="copy-anchor" id="search-status-clear">清空筛选</button>
+      </div>
+
+      <div id="search-empty" class="search-empty">
+        <h3>没有找到匹配的教程或 FAQ</h3>
+        <p>试试换一个简短关键词，例如 <code>Zotero</code>、<code>Mac</code>、<code>密钥</code>、<code>Origin</code> 或 <code>升级</code></p>
+        <button type="button" class="btn-reset-search" id="empty-reset-btn">显示全部文档</button>
+      </div>
+
+      <header class="doc-hero searchable-block" data-section="top">
+        <div class="doc-eyebrow">官方文档 · 适用 v3.3.0 及以上版本</div>
+        <h1>研知科研工作台使用手册与排障指南</h1>
+        <p>涵盖安装启动、无损升级、内测授权、大模型密钥配置、Zotero 7 四步连通及高频答疑，支持顶部实时搜索</p>
+        <div class="quick-pills">
+          <a class="quick-pill" href="#quickstart">5 分钟上手</a>
+          <a class="quick-pill" href="#zotero">Zotero 7 连通 4 步图解</a>
+          <a class="quick-pill" href="#api">DeepSeek 密钥配置</a>
+          <a class="quick-pill" href="#faq-mac-machine">Mac 授权与安全放行</a>
+          <a class="quick-pill" href="#faq">全部排障问答</a>
+        </div>
+      </header>
+
+      <!-- 01 Quickstart & Upgrade -->
+      <section id="quickstart" class="doc-section searchable-section">
+        <div class="sec-head">
+          <h2><span class="sec-index">01</span>5 分钟快速上手与无损升级</h2>
+          <button type="button" class="copy-anchor" data-copy-anchor="quickstart">复制本节链接</button>
+        </div>
+        <p class="sec-lead">无需安装 Python、Node.js 或配置环境变量，完整解压即可运行，个人课题资料与程序彻底分离</p>
+
+        <figure class="doc-figure">
+          <img src="./images/00_quickstart_roadmap.png" alt="首次内测 5 分钟上手全景路线图" loading="lazy" />
+          <figcaption>
+            <span>图 1 · 首次内测 5 分钟上手全景路线图</span>
+            <span>点击图片可全屏放大</span>
+          </figcaption>
+        </figure>
+
+        <div class="os-tabs" role="tablist" aria-label="选择操作系统安装指引">
+          <button type="button" class="os-tab active" data-os-tab="win" role="tab" aria-selected="true">Windows 64 位</button>
+          <button type="button" class="os-tab" data-os-tab="mac" role="tab" aria-selected="false">macOS (M1–M4)</button>
+        </div>
+
+        <div class="os-panel active" data-os-panel="win">
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-tag">第 1 步</span>
+              <h3>完整解压到本地短路径</h3>
+              <p>右键压缩包选择<strong>「全部解压缩」</strong>到纯英文路径（如 <code>D:\YanZhi-Studio\</code>），切勿直接在压缩软件预览窗口双击运行</p>
+            </div>
+            <div class="step-card">
+              <span class="step-tag">第 2 步</span>
+              <h3>双击主程序打开独立窗口</h3>
+              <p>双击文件夹中的 <code>研知科研工作台.exe</code>，数秒后自动打开独立桌面窗口（右下角系统托盘可随时重开或安全退出）</p>
+            </div>
+            <div class="step-card">
+              <span class="step-tag">首次提示</span>
+              <h3>系统安全提示放行一次</h3>
+              <p>如遇 Windows「已保护你的电脑」蓝框，点击<strong>「更多信息」→「仍要运行」</strong>放行一次即可</p>
+            </div>
+            <div class="step-card">
+              <span class="step-tag">老用户升级</span>
+              <h3>完整包或补丁包均零丢数据</h3>
+              <p>个人数据存放在 <code>%LOCALAPPDATA%\YanZhiStudio\</code>。使用补丁包时，先退出旧版，解压到旧版同级目录后双击 <code>应用补丁更新.cmd</code></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="os-panel" data-os-panel="mac">
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-tag">第 1 步</span>
+              <h3>解压并移至常用目录</h3>
+              <p>双击下载的 <code>.zip</code> 解压，建议将文件夹移至「应用程序」或「文稿」目录，便于长期使用</p>
+            </div>
+            <div class="step-card">
+              <span class="step-tag">仅首次</span>
+              <h3>右键解除首次安全拦截</h3>
+              <p>因内测版暂未做苹果商业公证，首次使用请<strong>右键</strong>打开 <code>解除首次安全拦截.command</code> → 确认，约 10 秒放行完成</p>
+            </div>
+            <div class="step-card">
+              <span class="step-tag">日常启动</span>
+              <h3>双击应用图标（零黑框）</h3>
+              <p>之后直接双击 <code>启动研知工作台.app</code> 即打开独立窗口；如需彻底退出后台服务，双击 <code>停止研知服务.command</code></p>
+            </div>
+            <div class="step-card">
+              <span class="step-tag">老用户升级</span>
+              <h3>数据与授权 100% 自动保留</h3>
+              <p>个人数据保存在 <code>~/Library/Application Support/YanZhiStudio/</code>。使用补丁包时解压到旧版同级目录，双击 <code>应用补丁更新.command</code></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <strong>升级特别提醒（v3.3.0）：</strong>新版完整安装包新增了表格与力学数据分析组件，Windows / Mac 老用户均推荐直接下载官网最新<strong>完整版</strong>覆盖使用，原有课题、资料、授权码与密钥全部自动保留。
+        </div>
+      </section>
+
+      <!-- 02 License Activation -->
+      <section id="license" class="doc-section searchable-section">
+        <div class="sec-head">
+          <h2><span class="sec-index">02</span>内测授权与跨平台激活</h2>
+          <button type="button" class="copy-anchor" data-copy-anchor="license">复制本节链接</button>
+        </div>
+        <p class="sec-lead">首批内测用户免费获赠全功能 Pro「长期授权（内测版）」，离线验签激活后即刻解锁全部工作流</p>
+
+        <figure class="doc-figure">
+          <img src="./images/01_license_activation.png" alt="激活内测长期授权分步图解" loading="lazy" />
+          <figcaption>
+            <span>图 2 · 授权与系统状态页 · 两种零门槛激活方式</span>
+            <span>点击图片可全屏放大</span>
+          </figcaption>
+        </figure>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-tag">方式 A · 推荐</span>
+            <h3>一键导入 <code>.key</code> 文件</h3>
+            <p>点击右上角<strong>「设置」→「授权与系统状态」</strong>，点击绿色按钮<strong>「导入 .key 文件」</strong>并选中管理员发给你的授权文件，瞬间完成激活</p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">方式 B</span>
+            <h3>整段微信消息直接粘贴</h3>
+            <p>无需手动截取字符，直接全选复制整段微信授权通知粘贴进输入框，点击离线验签并激活即可（系统会自动识别其中的 <code>YZLIC1...</code>）</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Mac 机器码稳定性说明：</strong>新版本已仅绑定底层硬件标识，不再受重启、切换 Wi-Fi 或插拔扩展坞影响，同时向下兼容旧机器码已签发的有效授权。若需要管理员绑定本机设备，点击本机机器码右侧「一键复制」发送即可。
+        </div>
+      </section>
+
+      <!-- 03 API Key Setup -->
+      <section id="api" class="doc-section searchable-section">
+        <div class="sec-head">
+          <h2><span class="sec-index">03</span>AI 模型 API 密钥配置</h2>
+          <button type="button" class="copy-anchor" data-copy-anchor="api">复制本节链接</button>
+        </div>
+        <p class="sec-lead">直连你自己的大模型官方或校内接口，数据不经过任何第三方中转，密钥经本机系统级加密存储</p>
+
+        <figure class="doc-figure">
+          <img src="./images/02_api_key_setup.png" alt="配置 AI 模型密钥与 6 大智能体角色路由" loading="lazy" />
+          <figcaption>
+            <span>图 3 · 新增 AI 平台、连通测试与 6 大角色路由矩阵</span>
+            <span>点击图片可全屏放大</span>
+          </figcaption>
+        </figure>
+
+        <div class="steps-grid cols-3">
+          <div class="step-card">
+            <span class="step-tag">第 1 步</span>
+            <h3>2 分钟获取密钥（推荐 DeepSeek）</h3>
+            <p>打开 <code>platform.deepseek.com</code> 登录后进入「API keys」→「创建 API key」复制 <code>sk-...</code>，充值 5–10 元即可运行数十次完整科研流程</p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">第 2 步</span>
+            <h3>录入平台并点「连通测试」</h3>
+            <p>在工作台<strong>「设置」→「模型与 AI 配置」→「+ 新增 AI 平台」</strong>填入信息保存；界面永久只展示掩码（如 <code>sk-****9f3a</code>）</p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">第 3 步</span>
+            <h3>按角色分配模型并保存路由</h3>
+            <p>写作、审稿、数据分析用强推理模型；总控、文献侦察、绘图视觉用快速经济模型，最后务必点击<strong>「保存路由矩阵」</strong></p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>接入平台</th>
+                <th>适用场景</th>
+                <th>填写要点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DeepSeek 官方</strong>（首选）</td>
+                <td>中文论文、基金、综述与日常科研</td>
+                <td>选 <code>DeepSeek API</code>，地址 <code>https://api.deepseek.com/v1</code>，推荐 <code>deepseek-reasoner</code> / <code>deepseek-chat</code></td>
+              </tr>
+              <tr>
+                <td><strong>OpenAI / Gemini 官方</strong></td>
+                <td>英文 SCI 顶刊润色与多模态识图</td>
+                <td>选择对应官方类型，填入密钥与模型名即可</td>
+              </tr>
+              <tr>
+                <td><strong>OpenAI 兼容接口</strong></td>
+                <td>硅基流动、校内算力或内网 Ollama</td>
+                <td>填服务商给出的 <code>Base URL</code>（通常以 <code>/v1</code> 结尾）、密钥与模型名</td>
+              </tr>
+              <tr>
+                <td><strong>本地离线模拟引擎</strong></td>
+                <td>零费用、零网络先熟悉界面流程</td>
+                <td>开箱内置，无需任何密钥，可先完整走一遍任务创建与人工审批体验</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 04 Zotero 7 Four-Step Connection -->
+      <section id="zotero" class="doc-section searchable-section">
+        <div class="sec-head">
+          <h2><span class="sec-index">04</span>Zotero 7 本地连通 4 步图解</h2>
+          <button type="button" class="copy-anchor" data-copy-anchor="zotero">复制本节链接</button>
+        </div>
+        <p class="sec-lead">90% 的「未检测到本地 Zotero」都是因为 Zotero 7 默认关闭了本机通信开关，勾选一次即可永久连通</p>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-tag">第 1 步</span>
+            <h3>打开 Zotero 设置窗口</h3>
+            <p><strong>Windows：</strong>顶部菜单点击 <strong>「编辑」→「设置」</strong><br /><strong>macOS：</strong>顶部菜单点击 <strong>「Zotero」→「设置」</strong></p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">第 2 步</span>
+            <h3>切到「高级 (Advanced)」页签</h3>
+            <p>在设置弹窗左侧菜单找到并点击齿轮图标<strong>「高级 (Advanced)」</strong></p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">第 3 步</span>
+            <h3>勾选本地通信允许开关</h3>
+            <p>勾选<strong>「允许此计算机上的其他应用程序与 Zotero 通信」</strong>（英文：<code>Allow other applications on this computer to communicate with Zotero</code>）</p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">第 4 步</span>
+            <h3>回到研知工作台「重新探测」</h3>
+            <p>切回研知「研究记录 → 文献证据卡」或「设置 → 授权与系统状态」，点击<strong>「重新探测」</strong>即可显示已连通</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>未打开或未安装 Zotero 怎么办？</strong><br />
+          1. 没开 Zotero 时，工作台会自动以只读副本方式检索你本机已有的 Zotero 题录库；<br />
+          2. 没有本地库时，也可在「文献证据卡」中直接使用<strong>「关键词联网学术检索」</strong>（仅发送检索词，绝不上传任何本地文件），或直接导入 <code>.ris</code> / <code>.bib</code> 题录文件
+        </div>
+      </section>
+
+      <!-- 05 Privacy, Appearance & Workbench -->
+      <section id="workbench" class="doc-section searchable-section">
+        <div class="sec-head">
+          <h2><span class="sec-index">05</span>隐私锁、工作台实战与进阶功能</h2>
+          <button type="button" class="copy-anchor" data-copy-anchor="workbench">复制本节链接</button>
+        </div>
+        <p class="sec-lead">先认清「仅离线」隐私锁，再轻松上手论文 A4 沉浸写作、6 大非论文写作空间与自定义科研工作流</p>
+
+        <div class="mini-grid-2">
+          <div class="mini-card">
+            <h4>护眼主题与全站字号</h4>
+            <p>在「设置 → 外观与阅读体验」中可切换 4 套护眼主题（推荐「护眼暖纸」）和 4 档字体大小，即时生效自动保存</p>
+          </div>
+          <div class="mini-card">
+            <h4>「仅离线」硬拦截隐私锁</h4>
+            <p>上传文件默认上锁为橙黄色「仅离线」，不手动解锁绝不发送给任何在线大模型；每轮调用后均可核查实际外发清单</p>
+          </div>
+        </div>
+
+        <div class="mini-grid-2">
+          <figure class="doc-figure" style="margin:0;">
+            <img src="./images/03_appearance_settings.png" alt="个性化护眼主题与字体设置" loading="lazy" />
+            <figcaption><span>图 4 · 外观主题与字号调节</span><span>点击放大</span></figcaption>
+          </figure>
+          <figure class="doc-figure" style="margin:0;">
+            <img src="./images/04_workbench_tour.png" alt="主工作台全景与 4 步任务闭环" loading="lazy" />
+            <figcaption><span>图 5 · 主工作台全景与工作流</span><span>点击放大</span></figcaption>
+          </figure>
+        </div>
+
+        <ul class="clean-list" style="margin-top:18px;">
+          <li><strong>论文与 6 大非论文写作空间：</strong>论文手稿支持 Word 带图带表无损导入、A4 分页视图与 Zotero 动态引文保护；基金申报、立项论证、专利、实验方案、研究报告与结题汇报全面接入<strong>章节级 AI 助手</strong>，改动先入独立草稿区，不误覆盖原稿</li>
+          <li><strong>9 大科研工作流与自定义编排：</strong>支持单节点重跑、共享事实账本核验、同名文件相对路径消歧及人工审批卡点，满意就批准，局部不对只退修该节点</li>
+          <li><strong>研究记录与技能中心：</strong>集中管理文献证据卡、实验矩阵、混合组图、实验日志与领域知识图谱；支持一键导入个人 <code>.md</code> 提示词文件夹或 <code>.yzskill</code> 技能包</li>
+        </ul>
+
+        <div class="mini-grid-2">
+          <figure class="doc-figure" style="margin:0;">
+            <img src="./images/05_research_records.png" alt="研究记录中心" loading="lazy" />
+            <figcaption><span>图 6 · 研究记录与文献证据卡</span><span>点击放大</span></figcaption>
+          </figure>
+          <figure class="doc-figure" style="margin:0;">
+            <img src="./images/06_skills_center.png" alt="技能中心与小知向导" loading="lazy" />
+            <figcaption><span>图 7 · 技能中心与小知向导</span><span>点击放大</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 06 Searchable FAQ with Copyable Deep Links -->
+      <section id="faq" class="doc-section">
+        <div class="sec-head">
+          <h2><span class="sec-index">06</span>高频排障与 FAQ</h2>
+          <button type="button" class="copy-anchor" data-copy-anchor="faq">复制本节链接</button>
+        </div>
+        <p class="sec-lead">点击任意问题右上角「复制链接」，即可把精准答案链接发进微信群或课题组</p>
+
+        <div class="faq-filters" role="tablist" aria-label="按类别筛选常见问题">
+          <button type="button" class="faq-filter active" data-cat="all">全部</button>
+          <button type="button" class="faq-filter" data-cat="install">安装与升级</button>
+          <button type="button" class="faq-filter" data-cat="license">授权与隐私</button>
+          <button type="button" class="faq-filter" data-cat="model">模型与 API</button>
+          <button type="button" class="faq-filter" data-cat="tools">Zotero / Origin / 文件</button>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <article class="faq-card" id="faq-launch" data-cat="install">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">安装与升级</span>
+                <h3 class="faq-q">Q1：需要自己安装 Python 或 Node.js 吗？双击没反应怎么办？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-launch">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <p>不需要安装任何编程环境，压缩包已内置完整运行环境</p>
+              <ol>
+                <li>请确认已<strong>全部解压缩</strong>到纯英文短路径（如 <code>D:\YanZhi-Studio\</code>），不要在压缩软件里直接双击</li>
+                <li>Windows 双击 <code>研知科研工作台.exe</code>，Mac 首次先右键打开 <code>解除首次安全拦截.command</code> 后再双击 <code>启动研知工作台.app</code></li>
+                <li>若仍无法打开，可查看数据目录下的 <code>data\logs\backend_stderr.log</code> 并附截图发给群助手定位</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="faq-card" id="faq-upgrade" data-cat="install">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">安装与升级</span>
+                <h3 class="faq-q">Q2：升级新版完整包或补丁包，课题、授权和密钥会丢吗？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-upgrade">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <p><strong>不会丢失</strong>，所有个人数据与程序文件夹完全分离（Windows 位于 <code>%LOCALAPPDATA%\YanZhiStudio\</code>，Mac 位于 <code>~/Library/Application Support/YanZhiStudio/</code>），直接替换完整包或覆盖补丁包均自动保留全部课题、资料、授权码与密钥</p>
+            </div>
+          </article>
+
+          <article class="faq-card" id="faq-port" data-cat="install">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">安装与升级</span>
+                <h3 class="faq-q">Q3：提示默认端口被占用怎么办？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-port">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <p>无需手动处理，启动器会自动顺延探测空闲端口并打开工作台窗口</p>
+            </div>
+          </article>
+
+          <article class="faq-card" id="faq-migrate" data-cat="install">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">安装与升级</span>
+                <h3 class="faq-q">Q4：C 盘空间紧张，可以把课题数据目录迁到其他盘符吗？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-migrate">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <p>可以，前往<strong>「设置」→「授权与系统状态」→「本地科研数据目录迁移」</strong>选择其他磁盘目录（不可放在软件安装目录内），系统会安全迁移并自动记住新路径；同页还支持一键导出不含密钥与正文的脱敏诊断包</p>
+            </div>
+          </article>
+
+          <article class="faq-card" id="faq-mac-machine" data-cat="license">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">授权与隐私</span>
+                <h3 class="faq-q">Q5：Mac 重启、换 Wi-Fi 或插扩展坞后提示授权失效怎么办？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-mac-machine">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <p>早期旧版本可能受网卡变化影响，新版已彻底修复为仅锁定底层硬件标识，并向下兼容旧机器码有效授权，直接升级至官网最新 <code>v3.3.0</code> 即可稳定生效</p>
+            </div>
+          </article>
+
+          <article class="faq-card" id="faq-privacy" data-cat="license">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">授权与隐私</span>
+                <h3 class="faq-q">Q6：接入在线大模型会泄露未发表手稿吗？启动提示「隐私拦截」怎么办？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-privacy">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <p>未解锁的文件绝不出网。工作台默认将上传文件锁为橙黄色<strong>「仅离线」</strong>，任何在线模型都无法读取；若你勾选了带锁文件或文本中疑似含密钥片段，系统会主动拦截并提醒。确认该文件允许发送给所选模型时，点击文件上的「解锁」再重试即可</p>
+            </div>
+          </article>
+
+          <article class="faq-card" id="faq-api-fail" data-cat="model">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">模型与 API</span>
+                <h3 class="faq-q">Q7：API 连通测试失败或调用模型报错怎么排查？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-api-fail">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <ol>
+                <li>核对 <code>Base URL</code> 是否正确（OpenAI 兼容接口通常需以 <code>/v1</code> 结尾）</li>
+                <li>检查 API Key 是否复制完整、前后有无多余空格、账户余额是否充足</li>
+                <li>确认本机网络或代理可正常访问目标模型服务商</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="faq-card" id="faq-free-trial" data-cat="model">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">模型与 API</span>
+                <h3 class="faq-q">Q8：还没买 API 密钥，想先零费用体验一遍完整流程怎么办？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-free-trial">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <p>在<strong>「设置」→「模型与 AI 配置」</strong>中将智能体角色切换到内置的<strong>「本地离线模拟引擎」</strong>并保存路由矩阵，即可零费用、离线体验完整任务启动、人工审批与交付导出</p>
+            </div>
+          </article>
+
+          <article class="faq-card" id="faq-zotero-offline" data-cat="tools">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">Zotero / Origin / 文件</span>
+                <h3 class="faq-q">Q9：已经打开了 Zotero，为什么仍提示「未检测到本地 Zotero」？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-zotero-offline">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <p>请按 <a href="#zotero">第 04 节「Zotero 7 四步图解」</a> 开启「允许此计算机上的其他应用程序与 Zotero 通信」，然后回研知点击「重新探测」即可连通；导出 Word 修订稿时会自动保护原有 Zotero 动态引文域</p>
+            </div>
+          </article>
+
+          <article class="faq-card" id="faq-origin" data-cat="tools">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">Zotero / Origin / 文件</span>
+                <h3 class="faq-q">Q10：没装 Origin 能画科研图吗？会改坏我的原文件吗？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-origin">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <p><strong>可以用，且绝不覆盖原文件</strong>。未检测到本机 Origin 时会自动切换内置高清学术绘图引擎出图（300 dpi），已安装 Origin 时可联动生成可编辑 <code>.opju</code> 工程；所有 Word / Excel / 绘图修改均输出带版本号的新副本</p>
+            </div>
+          </article>
+
+          <article class="faq-card" id="faq-lit-search" data-cat="tools">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">Zotero / Origin / 文件</span>
+                <h3 class="faq-q">Q11：联网文献检索结果和中文课题不太对口怎么办？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-lit-search">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <p>国际学术库对整句中文长标题分词有限，建议在人工审批卡点点击「批注退修」补充 3–5 组精准<strong>英文学术短语</strong>，或优先关联本机 Zotero 专题收藏夹 / 上传 2–3 篇核心 PDF 作为种子文献</p>
+            </div>
+          </article>
+
+          <article class="faq-card" id="faq-discipline" data-cat="tools">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">Zotero / Origin / 文件</span>
+                <h3 class="faq-q">Q12：我的课题不是材料学科（如机械、生医、计算机等），会混用术语吗？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-discipline">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <p>不会。新建或编辑课题时选择所属一级学科，工作台会自动隔离其他学科的专精技能，并在写作检查中主动规避跨学科术语混用</p>
+            </div>
+          </article>
+
+          <article class="faq-card" id="faq-formats" data-cat="tools">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">Zotero / Origin / 文件</span>
+                <h3 class="faq-q">Q13：<code>.cif</code>、<code>.npz</code>、<code>.opju</code> 等专业文件支持导入吗？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-formats">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <p>支持。<code>.cif</code> / <code>.vesta</code> / <code>POSCAR</code> / <code>.npz</code> / <code>.npy</code> / <code>.mat</code> 可自动提取结构与数组元信息；<code>.opju</code> 有本机 Origin 时可直接读取，无 Origin 时建议同步导出一份 <code>.csv</code> / <code>.xlsx</code>；CAD 文件会作为归档记录溯源</p>
+            </div>
+          </article>
+
+          <article class="faq-card" id="faq-feedback" data-cat="install">
+            <div class="faq-top">
+              <div class="faq-q-wrap">
+                <span class="faq-cat">安装与升级</span>
+                <h3 class="faq-q">Q14：遇到手册里没写的问题，怎么反馈最快解决？</h3>
+              </div>
+              <button type="button" class="copy-anchor" data-copy-anchor="faq-feedback">复制链接</button>
+            </div>
+            <div class="faq-a">
+              <p>欢迎在内测交流群联系「研知实验室」答疑助手，附上<strong>报错截图</strong>及「设置 → 授权与系统状态」里导出的一键脱敏诊断包（不含任何密钥与手稿正文），通常可快速定位并推送轻量补丁修复</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-links">
+        <span>© 2026 研知实验室</span>
+        <a href="https://yanzhistudio.cn/" target="_blank" rel="noopener noreferrer">官方网站与下载</a>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">皖ICP备2026048059号</a>
+      </div>
+      <span>研知科研工作台 · 在线教程与排障手册</span>
+    </div>
+  </footer>
+
+  <!-- Image Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="关闭放大预览">×</button>
+    <img id="lightbox-img" src="" alt="教程配图放大预览" />
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DOCS_ORIGIN = "https://docs.yanzhistudio.cn";
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("visible"), 2600);
+    }
+
+    // OS Install Tabs
+    document.querySelectorAll(".os-tab[data-os-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-os-tab");
+        document.querySelectorAll(".os-tab[data-os-tab]").forEach((b) => {
+          const on = b.getAttribute("data-os-tab") === target;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        document.querySelectorAll(".os-panel[data-os-panel]").forEach((p) => {
+          p.classList.toggle("active", p.getAttribute("data-os-panel") === target);
+        });
+      });
+    });
+
+    // Copy deep links for sections & FAQs
+    document.querySelectorAll("[data-copy-anchor]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-copy-anchor");
+        const url = `${DOCS_ORIGIN}/#${id}`;
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast("直达链接已复制，可直接发到微信群");
+        } catch {
+          showToast(url);
+        }
+      });
+    });
+
+    // Lightbox for tutorial images
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    document.querySelectorAll(".doc-figure img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add("open");
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    }
+
+    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // Search & FAQ category filter
+    const searchWrap = document.getElementById("search-wrap");
+    const searchInput = document.getElementById("search-input");
+    const searchClear = document.getElementById("search-clear");
+    const searchStatus = document.getElementById("search-status");
+    const searchStatusText = document.getElementById("search-status-text");
+    const searchEmpty = document.getElementById("search-empty");
+    const docHero = document.querySelector(".doc-hero");
+    const sections = Array.from(document.querySelectorAll(".searchable-section"));
+    const faqSection = document.getElementById("faq");
+    const faqCards = Array.from(document.querySelectorAll(".faq-card"));
+    let activeCat = "all";
+
+    function escapeRegExp(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function clearHighlights(root) {
+      root.querySelectorAll("mark.hl").forEach((m) => {
+        const parent = m.parentNode;
+        if (!parent) return;
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+      });
+    }
+
+    function applyHighlights(root, terms) {
+      if (!terms.length) return;
+      const re = new RegExp(`(${terms.map(escapeRegExp).join("|")})`, "gi");
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const tag = node.parentElement ? node.parentElement.tagName : "";
+          if (tag === "SCRIPT" || tag === "STYLE" || tag === "BUTTON" || tag === "MARK") return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const textNodes = [];
+      let cur;
+      while ((cur = walker.nextNode())) textNodes.push(cur);
+      textNodes.forEach((node) => {
+        const val = node.nodeValue;
+        if (!re.test(val)) return;
+        re.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        let last = 0;
+        let match;
+        while ((match = re.exec(val)) !== null) {
+          if (match.index > last) frag.appendChild(document.createTextNode(val.slice(last, match.index)));
+          const mk = document.createElement("mark");
+          mk.className = "hl";
+          mk.textContent = match[0];
+          frag.appendChild(mk);
+          last = re.lastIndex;
+        }
+        if (last < val.length) frag.appendChild(document.createTextNode(val.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
+
+    function runFilter() {
+      const raw = searchInput.value.trim();
+      const terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
+      const hasQuery = terms.length > 0;
+
+      searchWrap.classList.toggle("has-query", hasQuery);
+      searchClear.classList.toggle("visible", hasQuery);
+
+      clearHighlights(document.getElementById("doc-main"));
+
+      let visibleSections = 0;
+      let visibleFaqs = 0;
+
+      docHero.classList.toggle("hidden-by-filter", hasQuery);
+
+      sections.forEach((sec) => {
+        if (!hasQuery) {
+          sec.classList.remove("hidden-by-filter");
+          visibleSections++;
+          return;
+        }
+        const hay = sec.textContent.toLowerCase();
+        const hit = terms.every((t) => hay.includes(t));
+        sec.classList.toggle("hidden-by-filter", !hit);
+        if (hit) {
+          visibleSections++;
+          applyHighlights(sec, terms);
+        }
+      });
+
+      faqCards.forEach((card) => {
+        const catOk = activeCat === "all" || card.getAttribute("data-cat") === activeCat;
+        const hay = card.textContent.toLowerCase();
+        const textOk = !hasQuery || terms.every((t) => hay.includes(t));
+        const show = catOk && textOk;
+        card.classList.toggle("hidden-by-filter", !show);
+        if (show) {
+          visibleFaqs++;
+          if (hasQuery) applyHighlights(card, terms);
+        }
+      });
+
+      const showFaqSec = !hasQuery || visibleFaqs > 0;
+      faqSection.classList.toggle("hidden-by-filter", !showFaqSec);
+
+      if (hasQuery) {
+        const total = visibleSections + visibleFaqs;
+        searchStatus.classList.toggle("visible", total > 0);
+        searchStatusText.textContent = `搜索「${raw}」：命中 ${visibleSections} 个教程章节、${visibleFaqs} 条常见问题`;
+        searchEmpty.classList.toggle("visible", total === 0);
+      } else {
+        searchStatus.classList.remove("visible");
+        searchEmpty.classList.remove("visible");
+      }
+    }
+
+    function resetSearch() {
+      searchInput.value = "";
+      activeCat = "all";
+      document.querySelectorAll(".faq-filter").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-cat") === "all");
+      });
+      runFilter();
+    }
+
+    searchInput.addEventListener("input", runFilter);
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      runFilter();
+      searchInput.focus();
+    });
+    document.getElementById("search-status-clear").addEventListener("click", resetSearch);
+    document.getElementById("empty-reset-btn").addEventListener("click", resetSearch);
+
+    document.querySelectorAll(".faq-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.getAttribute("data-cat");
+        document.querySelectorAll(".faq-filter").forEach((b) => b.classList.toggle("active", b === btn));
+        runFilter();
+      });
+    });
+
+    // Keyboard shortcuts: / or Ctrl+K to focus search, Esc to close lightbox or clear search
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (lightbox.classList.contains("open")) {
+          closeLightbox();
+          return;
+        }
+        if (document.activeElement === searchInput && searchInput.value) {
+          searchInput.value = "";
+          runFilter();
+        }
+        return;
+      }
+      if ((e.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+    });
+
+    // Active TOC highlight on scroll
+    const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        tocLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+        });
+      });
+    }, { rootMargin: "-15% 0px -70% 0px", threshold: 0 });
+    document.querySelectorAll("section[id]").forEach((s) => observer.observe(s));
+
+    // Flash deep-linked FAQ card
+    function flashHashTarget() {
+      const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      if (target.classList.contains("faq-card")) {
+        resetSearch();
+        target.classList.remove("target-flash");
+        void target.offsetWidth;
+        target.classList.add("target-flash");
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+    window.addEventListener("hashchange", flashHashTarget);
+    if (location.hash) setTimeout(flashHashTarget, 120);
+  </script>
+</body>
+</html>
