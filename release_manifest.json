@@ -1,29 +1,29 @@
 {
   "product": "研知科研工作台",
   "product_en": "YanZhi Studio",
-  "version": "v2.3.1",
-  "release_date": "2026-12-13",
+  "version": "v3.3.0",
+  "release_date": "2026-12-25",
   "base_url": "https://yanzhi-studio-dl.oss-cn-beijing.aliyuncs.com/",
   "highlights": [
     {
-      "icon": "window",
-      "title": "界面更聚焦，进入任务自动全屏专注",
-      "desc": "新增左侧可折叠科研导航栏与全屏专注模式，6 大智能体全部采用直白中文角色，并升级「小知」6 态动态动画与贴心排障引导。"
+      "icon": "layers",
+      "title": "6 大非论文写作空间接入章节级 AI 助手",
+      "desc": "基金申报、立项论证、专利申请、实验方案、研究报告与结题汇报全面支持按章节呼出 AI 助手，基于全文上下文精修、扩写与核查逻辑，改动先入草稿不误覆盖原稿。"
     },
     {
-      "icon": "layers",
-      "title": "拒绝提纲敷衍，9 大科研流程全面提质",
-      "desc": "文献调研支持自定义大纲、导入外部题录（Undermind / .ris / .bib）与 40+ 篇逐章深写；基金、课题报告与学术绘图全面拒绝静默兜底与虚假图表。"
+      "icon": "window",
+      "title": "9 大科研工作流 v3.3 全面提质与加固",
+      "desc": "支持单节点重跑、共享事实账本核验、同名资料路径消歧与更清晰的流程节点提示，文献调研、实验方案与学术绘图协作更稳定可靠。"
     },
     {
       "icon": "doc",
-      "title": "论文直投级返修与 A4 沉浸式写作",
-      "desc": "Word 原稿带图带表无损导入、支持 A4 分页视图与实时自动保存；论文返修纯净输出逐点回复信与荧光黄高亮修订稿，并原位保护 Zotero 动态引文。"
+      "title": "内置专业数据分析组件，论文写作更省心",
+      "desc": "完整版全新内置表格与力学数据分析组件，开箱即用；配合 Word 原稿无损导入、A4 分页沉浸写作与 Zotero 动态引文原位保护，直投返修更高效。"
     },
     {
       "icon": "shield",
-      "title": "Skill 精选市场、AI 搭流程与隐私加固",
-      "desc": "上线按 9 大学科×6 类角色分类的本地 Skill 市场，支持一句话让 AI 搭建定制流程；全程本地隐私防火墙硬隔离，数据绝不外泄。"
+      "title": "跨平台运行更稳固，本地隐私防火墙全程守护",
+      "desc": "优化多平台本地目录读取与安全隔离体验；所有课题资料、授权码与模型密钥仅保存在您的电脑本地，标记「仅限离线」的手稿严格禁止外发。"
     }
   ],
   "packages": [
@@ -32,15 +32,19 @@
       "platform": "windows",
       "arch": "win64",
       "kind": "full",
-      "title": "Windows 64 位完整版（v2.3.1）",
-      "subtitle": "首次安装推荐 · 体积大幅瘦身至 111 MB，开箱即用，无需另装任何运行环境",
-      "badge": "Windows 最新 v2.3.1",
+      "title": "Windows 64 位完整版（v3.3.0）",
+      "subtitle": "首次安装及老用户升级推荐 · 全新内置数据分析组件，原有课题资料与授权 100% 保留",
+      "badge": "Windows 最新 v3.3.0",
       "cta_label": "下载 Windows 完整版",
-      "tags": ["v2.3.1 最新版", "体积瘦身一半", "双击即开"],
-      "filename": "YanZhi-Studio-v2.3.1-win64.zip",
-      "size_mb": 111.43,
-      "sha256": "E3224C281766C94E2D79B454A649602400C40BF2BEBED474E3F2887FCBCC403A",
-      "launch_hint": "请先将压缩包完整解压到纯英文短路径（如 D:\\YanZhi-Studio\\），再双击「研知科研工作台.exe」启动。"
+      "tags": [
+        "v3.3.0 最新版",
+        "内置数据分析组件",
+        "双击即开"
+      ],
+      "filename": "YanZhi-Studio-v3.3.0-win64.zip",
+      "size_mb": 124.39,
+      "sha256": "8197C2C49CE4BF3AB63B7DA5C3673F937204ACBC6A027A2218168D7D80CE6D0E",
+      "launch_hint": "请先将压缩包完整解压到纯英文短路径（如 D:\\YanZhi-Studio\\），再双击「研知科研工作台.exe」启动。原有数据与授权自动保留。"
     },
     {
       "id": "mac-arm64-full",
@@ -48,44 +52,56 @@
       "arch": "arm64",
       "kind": "full",
       "title": "macOS 完整版（M1–M4 · v2.2.0-beta1）",
-      "subtitle": "首次安装推荐 · 专为 Apple M 系列芯片打包，开箱即用，无需额外配置环境（macOS v2.3.1 即将同步更新）",
-      "badge": "macOS 当前稳定版",
+      "subtitle": "首次安装推荐 · 专为 Apple M 系列芯片打包，安装后可搭配右侧 v3.3.0 更新包升级至最新版",
+      "badge": "macOS 当前完整版",
       "cta_label": "下载 macOS 完整版",
-      "tags": ["v2.2.0-beta1", "适配 M1–M4", "免装环境"],
+      "tags": [
+        "v2.2.0-beta1",
+        "适配 M1–M4",
+        "免装环境"
+      ],
       "filename": "YanZhi-Studio-v2.2.0-beta1-macos-arm64.zip",
       "size_mb": 183.05,
       "sha256": "EE31F6C95B56CB9FAB8029CE5D140E8CF78DB88A41B4D79291DF768EF7C9D8AC",
-      "launch_hint": "解压后首次使用请右键打开「解除首次安全拦截.command」放行一次，之后双击「启动研知工作台.app」即可。"
+      "launch_hint": "解压后首次使用请右键打开「解除首次安全拦截.command」放行一次，之后双击「启动研知工作台.app」即可；如需最新功能请再叠加右侧 v3.3.0 更新包。"
     },
     {
       "id": "win-patch",
       "platform": "windows",
       "arch": "win64",
       "kind": "patch",
-      "title": "Windows 轻量更新包（v2.3.1）",
-      "subtitle": "已有 v2.2.0 及以上旧版的老用户专用 · 秒级覆盖升级至 v2.3.1，原有课题资料与授权 100% 保留",
-      "badge": "老用户升级",
+      "title": "Windows 轻量更新包（v3.3.0）",
+      "subtitle": "已有旧版用户快速覆盖升级 · 如需使用新增的表格与力学数据分析技能，建议直接下载左侧完整版（原有数据同样自动保留）",
+      "badge": "老用户快速更新",
       "cta_label": "下载 Windows 更新包",
-      "tags": ["约 16.7 MB", "无损保留数据", "仅限已有旧版"],
-      "filename": "YanZhi-Studio-v2.3.1-patch.zip",
-      "size_mb": 16.7,
-      "sha256": "E745F43CAE3A2D086CBD9C6272C32D3AFC4A036153AEF3685776BD56F26353EB",
-      "launch_hint": "请先右键右下角托盘退出旧版研知，再解压双击「应用补丁更新.cmd」按指引升级。若您使用的是早期 v2.0 旧版，建议直接下载左侧完整版（原有数据同样自动保留）。"
+      "tags": [
+        "约 19.2 MB",
+        "无损保留数据",
+        "仅限已有旧版"
+      ],
+      "filename": "YanZhi-Studio-v3.3.0-patch.zip",
+      "size_mb": 19.19,
+      "sha256": "4B062BA74B6192F70AFDBA9418F4C23BB501DD1C6D64CCEEED6D1473D1E7221F",
+      "launch_hint": "请先右键右下角托盘退出旧版研知，将本更新包解压到旧版文件夹同级目录后，双击「应用补丁更新.cmd」按指引升级。"
     },
     {
       "id": "mac-patch",
       "platform": "macos",
       "arch": "arm64/x86_64",
       "kind": "patch",
-      "title": "macOS 轻量更新包（v2.2.0-beta1）",
-      "subtitle": "已安装旧版 Mac 完整版的用户专用 · 原有课题资料与授权 100% 保留（macOS v2.3.1 补丁即将同步更新）",
-      "badge": "老用户升级",
+      "title": "macOS 轻量更新包（v3.3.0）",
+      "subtitle": "已安装旧版 Mac 完整版的用户专用 · 覆盖升级至 v3.3.0 最新功能，原有课题资料与授权 100% 保留",
+      "badge": "macOS 最新 v3.3.0",
       "cta_label": "下载 macOS 更新包",
-      "tags": ["约 14.6 MB", "无损保留数据", "仅限已有旧版"],
-      "filename": "YanZhi-Studio-v2.2.0-beta1-macos-patch.zip",
-      "size_mb": 14.57,
-      "sha256": "824ED09069EF7E3B0DC22C8E169D44E6F0DCA0C8A5D53D91F69D3C77FF98CD28",
-      "launch_hint": "解压后双击包内「应用补丁更新.command」按指引无损升级。如尚未安装过旧版，请下载左侧完整版。"
+      "tags": [
+        "约 19.3 MB",
+        "无损保留数据",
+        "仅限已有旧版"
+      ],
+      "filename": "YanZhi-Studio-v3.3.0-macos-patch.zip",
+      "size_mb": 19.31,
+      "sha256": "F61C97F1F34B18DF8A7895A9FF7746C75AE4400A90B0C19A40E513DA29300695",
+      "launch_hint": "请先退出旧版研知，将本更新包解压到旧版文件夹同级目录后，双击「应用补丁更新.command」按指引无损升级。"
     }
   ]
 }
