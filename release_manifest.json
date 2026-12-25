@@ -43,7 +43,7 @@
       ],
       "filename": "YanZhi-Studio-v3.3.0-win64.zip",
       "size_mb": 124.39,
-      "sha256": "8197C2C49CE4BF3AB63B7DA5C3673F937204ACBC6A027A2218168D7D80CE6D0E",
+      "sha256": "B43A0BE51A0DAC517CA7CE68F7F967168045F83600EBACECBBD5126661EC1330",
       "launch_hint": "请先将压缩包完整解压到纯英文短路径（如 D:\\YanZhi-Studio\\），再双击「研知科研工作台.exe」启动。原有数据与授权自动保留。"
     },
     {
@@ -81,7 +81,7 @@
       ],
       "filename": "YanZhi-Studio-v3.3.0-patch.zip",
       "size_mb": 19.19,
-      "sha256": "4B062BA74B6192F70AFDBA9418F4C23BB501DD1C6D64CCEEED6D1473D1E7221F",
+      "sha256": "3F4871B8AF122F816882F0877D7DDC175BFFA553DC7FDE704E84DE76E26A15D9",
       "launch_hint": "请先右键右下角托盘退出旧版研知，将本更新包解压到旧版文件夹同级目录后，双击「应用补丁更新.cmd」按指引升级。"
     },
     {
