@@ -993,7 +993,7 @@
       <a class="brand" href="#top" aria-label="研知帮助中心首页">
         <img src="./assets/favicon.svg" alt="研知科研工作台图标" />
         <span class="brand-title">研知帮助中心</span>
-        <span class="brand-badge">v3.3.0 文档</span>
+        <span class="brand-badge">v3.4.1 文档</span>
       </a>
 
       <div class="search-wrap" id="search-wrap">
@@ -1052,7 +1052,7 @@
       </div>
 
       <header class="doc-hero searchable-block" data-section="top">
-        <div class="doc-eyebrow">官方文档 · 适用 v3.3.0 及以上版本</div>
+        <div class="doc-eyebrow">官方文档 · 适用 v3.4.1 及以上版本</div>
         <h1>研知科研工作台使用手册与排障指南</h1>
         <p>涵盖安装启动、无损升级、内测授权、大模型密钥配置、Zotero 7 四步连通及高频答疑，支持顶部实时搜索</p>
         <div class="quick-pills">
@@ -1114,29 +1114,29 @@
           <div class="steps-grid">
             <div class="step-card">
               <span class="step-tag">第 1 步</span>
-              <h3>解压并移至常用目录</h3>
-              <p>双击下载的 <code>.zip</code> 解压，建议将文件夹移至「应用程序」或「文稿」目录，便于长期使用</p>
+              <h3>确认芯片并拖入应用程序</h3>
+              <p>左上角苹果图标 →「关于本机」：<strong>M1–M4 选 <code>arm64</code></strong> 原生版；解压后将 <code>YanZhi Studio.app</code> 拖入「应用程序（Applications）」文件夹</p>
             </div>
             <div class="step-card">
               <span class="step-tag">仅首次</span>
-              <h3>右键解除首次安全拦截</h3>
-              <p>因内测版暂未做苹果商业公证，首次使用请<strong>右键</strong>打开 <code>解除首次安全拦截.command</code> → 确认，约 10 秒放行完成</p>
+              <h3>放行一次安全提示</h3>
+              <p>首次打开如遇「无法验证开发者 / 已损坏」，<strong>右键「打开」</strong>或在「系统设置 → 隐私与安全性」点一次「仍要打开」（或在终端执行 <code>xattr -dr com.apple.quarantine "/Applications/YanZhi Studio.app"</code>）</p>
             </div>
             <div class="step-card">
-              <span class="step-tag">日常启动</span>
-              <h3>双击应用图标（零黑框）</h3>
-              <p>之后直接双击 <code>启动研知工作台.app</code> 即打开独立窗口；如需彻底退出后台服务，双击 <code>停止研知服务.command</code></p>
+              <span class="step-tag">永久零黑框</span>
+              <h3>双击直开，关窗即停</h3>
+              <p>之后直接双击 <code>YanZhi Studio.app</code> 启动独立原生窗口，<strong>全程零终端黑框、零浏览器地址栏</strong>，关闭窗口即自动退出后台服务</p>
             </div>
             <div class="step-card">
               <span class="step-tag">老用户升级</span>
-              <h3>数据与授权 100% 自动保留</h3>
-              <p>个人数据保存在 <code>~/Library/Application Support/YanZhiStudio/</code>。使用补丁包时解压到旧版同级目录，双击 <code>应用补丁更新.command</code></p>
+              <h3>与旧绿色版数据 100% 互通</h3>
+              <p>与旧绿色版共用 <code>~/Library/Application Support/YanZhiStudio/</code>，课题、资料、授权码与密钥自动保留（旧绿色版也可继续使用补丁包）</p>
             </div>
           </div>
         </div>
 
         <div class="callout warn">
-          <strong>升级特别提醒（v3.3.0）：</strong>新版完整安装包新增了表格与力学数据分析组件，Windows / Mac 老用户均推荐直接下载官网最新<strong>完整版</strong>覆盖使用，原有课题、资料、授权码与密钥全部自动保留。
+          <strong>升级特别提醒（v3.4.1）：</strong>macOS 用户强烈推荐直接下载新版 <strong>原生无黑框 App（<code>arm64-native</code>）</strong>，彻底告别终端黑框与手动停服务；原有课题、资料、授权码与密钥 100% 自动保留。
         </div>
       </section>
 
@@ -1358,7 +1358,7 @@
               <p>不需要安装任何编程环境，压缩包已内置完整运行环境</p>
               <ol>
                 <li>请确认已<strong>全部解压缩</strong>到纯英文短路径（如 <code>D:\YanZhi-Studio\</code>），不要在压缩软件里直接双击</li>
-                <li>Windows 双击 <code>研知科研工作台.exe</code>，Mac 首次先右键打开 <code>解除首次安全拦截.command</code> 后再双击 <code>启动研知工作台.app</code></li>
+                <li>Windows 双击 <code>研知科研工作台.exe</code>；Mac 原生版将 <code>YanZhi Studio.app</code> 拖入「应用程序」，首次右键「打开」或在「系统设置 → 隐私与安全性」点一次「仍要打开」即可，之后永久零终端黑框双击直开</li>
                 <li>若仍无法打开，可查看数据目录下的 <code>data\logs\backend_stderr.log</code> 并附截图发给群助手定位</li>
               </ol>
             </div>
@@ -1412,7 +1412,7 @@
               <button type="button" class="copy-anchor" data-copy-anchor="faq-mac-machine">复制链接</button>
             </div>
             <div class="faq-a">
-              <p>早期旧版本可能受网卡变化影响，新版已彻底修复为仅锁定底层硬件标识，并向下兼容旧机器码有效授权，直接升级至官网最新 <code>v3.3.0</code> 即可稳定生效</p>
+              <p>早期旧版本可能受网卡变化影响，新版已彻底修复为仅锁定底层硬件标识，并向下兼容旧机器码有效授权，直接升级至官网最新 <code>v3.4.1</code> 即可稳定生效</p>
             </div>
           </article>
 
