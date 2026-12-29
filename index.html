@@ -7,6 +7,14 @@
   <meta name="description" content="把你的科研方法论编排成可复用的 AI 工作流。本地优先的智能科研工作台，从文献调研、数据分析到论文与基金写作步步可控可溯源。" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <style>
+    @font-face {
+      font-family: "YZNotoSerifSC";
+      src: url("./assets/fonts/NotoSerifSC-Heading.woff") format("woff");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --ink: #0E1116;
       --ink-soft: #1F242D;
@@ -35,7 +43,7 @@
       --shadow-hero: 0 36px 88px rgba(14, 17, 22, 0.13), 0 8px 24px rgba(14, 17, 22, 0.06);
       --shadow-btn: 0 8px 20px rgba(14, 17, 22, 0.18);
       --font-sans: "Segoe UI Variable Display", "SF Pro Display", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
-      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+      --font-serif: "YZNotoSerifSC", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
     }
 
     * {
@@ -360,6 +368,7 @@
       font-size: 12.5px;
       font-weight: 600;
       color: var(--text);
+      font-variant-numeric: tabular-nums;
     }
 
     .pulse-dot {
@@ -402,12 +411,17 @@
 
     .hero h1 {
       margin: 0 auto 20px;
-      max-width: 880px;
-      font-size: clamp(35px, 5.4vw, 62px);
-      line-height: 1.14;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--ink);
+      max-width: 900px;
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 5.2vw, 60px);
+      line-height: 1.22;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      color: #0B1220;
+      background: linear-gradient(180deg, #0B1220 0%, #1E3A5F 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
       text-wrap: balance;
     }
 
@@ -415,8 +429,8 @@
       margin: 0 auto 28px;
       max-width: 720px;
       font-size: clamp(15.5px, 1.45vw, 17.5px);
-      line-height: 1.68;
-      color: var(--muted);
+      line-height: 1.75;
+      color: #475569;
       font-weight: 400;
       text-wrap: balance;
     }
@@ -1064,12 +1078,13 @@
     }
 
     .section-center h2 {
-      margin: 0 auto 10px;
-      max-width: 780px;
+      margin: 0 auto 12px;
+      max-width: 800px;
+      font-family: var(--font-serif);
       font-size: clamp(28px, 3.6vw, 42px);
-      line-height: 1.18;
+      line-height: 1.26;
       font-weight: 600;
-      letter-spacing: -0.03em;
+      letter-spacing: 0.01em;
       color: var(--ink);
       text-wrap: balance;
     }
@@ -1519,6 +1534,7 @@
       font-size: 12.5px;
       font-weight: 600;
       color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
 
     .dl-card h3 {
@@ -1611,9 +1627,10 @@
 
     .guide-head h3 {
       margin: 0 0 6px;
-      font-size: 22px;
+      font-family: var(--font-serif);
+      font-size: 23px;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.01em;
       color: var(--ink);
     }
 
@@ -1728,13 +1745,17 @@
       font-family: var(--font-serif);
       font-size: clamp(44px, 10.6vw, 140px);
       line-height: 0.98;
-      font-weight: 700;
-      letter-spacing: -0.035em;
+      font-weight: 600;
+      letter-spacing: -0.02em;
       color: var(--ink);
       text-align: center;
       margin: 10px 0 32px;
       user-select: none;
       white-space: nowrap;
+    }
+
+    #top-date {
+      font-variant-numeric: tabular-nums;
     }
 
     .footer-bottom {
@@ -1983,7 +2004,7 @@
               <button type="button" class="scene-tab" data-scene="spaces" role="tab" aria-selected="false">6 大写作空间 · 章节 AI 助手</button>
             </div>
 
-            <div class="app-frame" aria-label="研知科研工作台 v3.3.0 界面预览">
+            <div class="app-frame" aria-label="研知科研工作台 v3.4.1 界面预览">
               <div class="app-titlebar">
                 <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
                 <div class="app-nav-pills">
@@ -2000,7 +2021,7 @@
 
               <div class="app-body">
                 <aside class="app-sidebar">
-                  <div class="sb-label"><span>当前课题</span><span>v3.3.0</span></div>
+                  <div class="sb-label"><span>当前课题</span><span>v3.4.1</span></div>
                   <div class="sb-proj">异质结构合金氢脆机制</div>
                   <div class="sb-label"><span>课题资料 (3)</span><span>本地保存</span></div>
                   <div class="sb-files">
@@ -2716,7 +2737,7 @@
 
     function renderPortal(manifest, env) {
       currentManifest = manifest;
-      const ver = manifest.version || "v3.3.0";
+      const ver = manifest.version || "v3.4.1";
       const date = manifest.release_date || "2026-12-25";
 
       document.getElementById("brand-name").textContent = manifest.product || "研知科研工作台";
